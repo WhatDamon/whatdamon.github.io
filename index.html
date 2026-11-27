@@ -1,249 +1,99 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title id="site-title">What_Damon 的窝</title>
-    <meta name="description" content="What_Damon 的个人网站，塞满了杂七杂八的东西" id="site-desc" />
-    <meta name="keywords" content="blog,个人博客,技术,软件,编程" />
-    <link rel="canonical" href="https://damon233.js.org/" />
-    <link
-      rel="icon"
-      type="image/png"
-      href="/assets/favicon-DzzFlULb.png"
-      id="site-favicon"
-    />
-    <link rel="preconnect" href="https://v1.hitokoto.cn" />
-    <link rel="dns-prefetch" href="https://v1.hitokoto.cn" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://damon233.js.org" />
-    <meta property="og:title" content="What_Damon 的窝" />
-    <meta property="og:description" content="What_Damon 的个人网站，塞满了杂七杂八的东西" />
-    <meta property="og:image" content="https://damon233.js.org/img/favicon.png" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="What_Damon 的窝" />
-    <meta name="twitter:description" content="What_Damon 的个人网站，塞满了杂七杂八的东西" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "What_Damon",
-        "url": "https://damon233.js.org/",
-        "jobTitle": "Developer",
-        "sameAs": ["https://github.com/WhatDamon"]
-      }
-    </script>
-    <noscript></noscript>
-    <script>
-      // rafgraph redirect restore — decode query string back to path
-      // Must run BEFORE the SPA module script
-      (function () {
-        var q = location.search.substring(1);
-        if (q && q.charAt(0) === "/") {
-          var path = q,
-            query = "",
-            hash = location.hash;
-          var ampIndex = q.indexOf("&");
-          if (ampIndex !== -1) {
-            path = q.substring(0, ampIndex);
-            query = q.substring(ampIndex + 1).replace(/~and~/g, "&");
-          }
-          // Normalize before restoring: collapse duplicate slashes and strip
-          // trailing slash (root stays "/"). Also guards history.replaceState
-          // against invalid URLs like "//" (empty authority → TypeError).
-          path = path.replace(/\/{2,}/g, "/");
-          if (path.length > 1 && path.charAt(path.length - 1) === "/") {
-            path = path.slice(0, -1);
-          }
-          history.replaceState(
-            null,
-            null,
-            path + (query ? "?" + query : "") + hash,
-          );
-        }
-      })();
-    </script>
-    <script type="module" crossorigin src="/assets/index-D6R5XM5S.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-e1p-xHSz.css">
-  </head>
-  <body>
-    <div id="browser-warning" hidden role="alert"></div>
-    <script>
-      (function () {
-        var hasESM =
-          "noModule" in document.createElement("script") ||
-          (typeof HTMLScriptElement.supports === "function" &&
-            HTMLScriptElement.supports("module"));
-        if (hasESM) return;
-        var isZh = navigator.language && navigator.language.startsWith("zh");
-        var el = document.getElementById("browser-warning");
-        if (!el) return;
-        el.hidden = false;
-        el.style.cssText =
-          "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
-        var d = el.appendChild(document.createElement("div"));
-        var h = d.appendChild(document.createElement("h2"));
-        h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
-        h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
-        var p = d.appendChild(document.createElement("p"));
-        p.style.cssText = "margin:0 0 1em;color:#999";
-        p.appendChild(
-          document.createTextNode(
-            isZh
-              ? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
-              : "Your browser cannot display this site. Please use the latest version of:",
-          ),
-        );
-        p.appendChild(document.createElement("br"));
-        p.appendChild(document.createElement("br"));
-        var b = p.appendChild(document.createElement("strong"));
-        b.textContent = isZh
-          ? "Chrome、Edge、Firefox 或 Safari"
-          : "Chrome, Edge, Firefox, or Safari";
-      })();
-    </script>
-    <style>
-      /* Reserve space for dynamically injected content to prevent CLS */
-      #site-avatar {
-        display: block;
-        min-width: 72px;
-        min-height: 72px;
-      }
-      .topbar {
-        min-height: 48px;
-      }
-      #page-home header hgroup h1 {
-        min-height: 1.6em;
-      }
-      #site-tagline {
-        min-height: 1.6em;
-      }
-      #links {
-        min-height: 40px;
-      }
-    </style>
-    <canvas id="meteor-canvas" role="presentation"></canvas>
-    <nav id="topbar" class="topbar">
-      <button class="hamburger" id="hamburger" aria-expanded="false">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
-      <div class="topbar-nav" id="topbar-nav" role="tablist"></div>
-      <button class="topbar-search" id="topbar-search-btn" tabindex="0">
-        <i class="fa-solid fa-search" aria-hidden="true"></i>
-      </button>
-    </nav>
-    <main id="page-home" class="page">
-      <header>
-        <hgroup>
-          <img
-            id="site-avatar"
-            src=""
-            alt=""
-            width="72"
-            height="72"
-            draggable="false"
-          />
-          <h1></h1>
-          <p id="site-tagline"></p>
-        </hgroup>
-        <nav class="group" id="links"></nav>
-      </header>
-      <section id="project">
-        <h2 id="heading-projects"></h2>
-        <div class="project-group" id="project-content" role="list"></div>
-      </section>
-      <section id="post">
-        <h2 id="heading-posts"></h2>
-        <div class="post" role="feed" aria-busy="true"></div>
-        <div class="post-more hide"></div>
-      </section>
-    </main>
-    <main id="page-about" class="page hide" role="region">
-      <div class="about-profile" id="about-profile"></div>
-      <div class="page-content" id="about-page-content"></div>
-      <section id="donate-about" class="hide">
-        <h2 id="heading-donate-about"></h2>
-        <div class="donate-group" id="donate-content-about"></div>
-      </section>
-    </main>
-    <main id="page-links" class="page hide" role="region">
-      <div class="links-cards" id="links-cards"></div>
-      <div class="page-content" id="links-page-content"></div>
-    </main>
-    <main id="page-404" class="page hide" role="alert">
-      <div class="page-content">
-        <h2 id="page-404-title"></h2>
-        <p id="page-404-desc"></p>
-      </div>
-    </main>
-    <main id="page-customs"></main>
-    <main id="post-reader" class="hide">
-      <div class="post-reader-header" role="toolbar">
-        <button class="back-button" id="post-back">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        </button>
-        <span class="post-reader-title" id="reader-title"></span>
-        <div class="reader-header-tags" id="reader-header-tags"></div>
-        <span class="post-reader-label"></span>
-        <button class="toc-toggle" id="toc-toggle" aria-expanded="false">
-          <i class="fa-solid fa-list" aria-hidden="true"></i>
-        </button>
-        <div
-          class="reading-progress"
-          role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <div class="reading-progress-bar" id="progress-bar"></div>
-        </div>
-      </div>
-      <div class="post-loading" role="status"></div>
-      <div class="post-reader-meta"></div>
-      <div class="post-content" tabindex="0"></div>
-      <div class="post-license" id="post-license"></div>
-      <div class="giscus" id="giscus-container"></div>
-      <nav class="toc-panel" id="toc-panel" role="region">
-        <div class="toc-panel-header"></div>
-        <div class="toc-list" role="list"></div>
-      </nav>
-      <button
-        id="back-to-top"
-        class="back-to-top hide"
-        type="button"
-        aria-label=""
-        tabindex="0"
-      >
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-      </button>
-    </main>
-    <div id="search-overlay" class="hide" role="dialog" aria-modal="true">
-      <div class="search-panel">
-        <div class="search-input-wrap">
-          <span class="search-prompt" aria-hidden="true">></span>
-          <input
-            type="text"
-            id="search-input"
-            class="search-input"
-            autocomplete="off"
-            spellcheck="false"
-            aria-autocomplete="list"
-            aria-controls="search-results"
-            aria-activedescendant=""
-          />
-          <span class="search-hint"></span>
-        </div>
-        <div class="search-results" id="search-results" role="listbox"></div>
-        <div class="search-empty" id="search-empty" role="status"></div>
-      </div>
-    </div>
-    <footer>
-      <div class="hitokoto" id="hitokoto"></div>
-      <div id="footer-content"></div>
-      <div class="dividing"></div>
-    </footer>
-    <div id="chat-root"></div>
-  </body>
-</html>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title id="site-title">What_Damon 的窝</title><meta name="description" content="What_Damon 的个人网站，塞满了杂七杂八的东西" id="site-desc"><meta name="keywords" content="blog,个人博客,技术,软件,编程"><link rel="icon" type="image/png" href="/img/favicon.png" id="site-favicon"><link rel="alternate" type="application/atom+xml" title="What_Damon 的窝" href="/atom.xml"><link rel="preconnect" href="https://v1.hitokoto.cn"><link rel="dns-prefetch" href="https://v1.hitokoto.cn"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://damon233.js.org/"><meta property="og:title" content="What_Damon 的窝"><meta property="og:description" content="What_Damon 的个人网站，塞满了杂七杂八的东西"><meta property="og:image" content="https://damon233.js.org/img/favicon.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="What_Damon 的窝"><meta name="twitter:description" content="What_Damon 的个人网站，塞满了杂七杂八的东西"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://damon233.js.org/#person","name":"What_Damon","url":"https://damon233.js.org/","jobTitle":"Developer","sameAs":["https://github.com/WhatDamon"]},{"@type":"WebSite","@id":"https://damon233.js.org/#website","url":"https://damon233.js.org/","name":"What_Damon 的窝","description":"What_Damon 的个人网站，塞满了杂七杂八的东西","inLanguage":"zh-CN","publisher":{"@id":"https://damon233.js.org/#person"}},{"@type":"Blog","@id":"https://damon233.js.org/#blog","name":"What_Damon 的窝","inLanguage":"zh-CN"}]}</script><link rel="canonical" href="https://damon233.js.org/"><script>
+			(function () {
+				var q = location.search.substring(1);
+				if (!q.startsWith("/")) return;
+				var ampIndex = q.indexOf("&");
+				if (ampIndex !== -1) q = q.substring(0, ampIndex);
+				var path;
+				try { path = "/" + decodeURIComponent(q).replace(/^\/+/, ""); } catch { return; }
+				path = path.replace(/\/{2,}/g, "/");
+				if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+					path = path.slice(0, -1);
+				}
+				var KNOWN = ["/","/404","/about","/downloads","/links","/museum","/post/AppTJ-1","/post/NewMediaPlayerInstall_W11S","/post/NewNotepadInstall_W11S","/post/UpToWin11WithStopCode-WDF-VIOLATION","/post/alpineArm64UTM","/post/bxmbandizipshi2apptj-1","/post/chinaDevCommunityProblems","/post/cleanerapptj-1","/post/eplNotAll","/post/everythingChangeAtVBox710Beta1","/post/experienceAtWKUHACK26","/post/lanzou-share-error","/post/osxVmMigrate","/post/someArticlesTakenDownNotice","/post/useLiquidGlassIcon","/post/welcome","/post/whyPiAgent","/post/yxhscqbdtool","/rss","/tag/AI","/tag/Agent","/tag/Develop","/tag/EPL","/tag/Experiences","/tag/Hackathon","/tag/Life","/tag/Linux","/tag/Other","/tag/Recommendation","/tag/Software","/tag/ThisBlog","/tag/Thoughts","/tag/VirtualMachine","/tag/Windows","/tag/macOS","/timeline"];
+				var encoded = path.split("/").map(encodeURIComponent).join("/");
+				if (KNOWN.indexOf(encoded) !== -1) location.replace(encoded + location.hash);
+				else history.replaceState(null, "", location.pathname + location.hash);
+			})();
+		</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DkFkbo_w.js"></script><link rel="stylesheet" href="/_astro/Base.CTV6QFfq.css"></head><body><div id="browser-warning" hidden role="alert"></div><script>
+			(function () {
+				var hasESM =
+					"noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement.supports === "function" &&
+						HTMLScriptElement.supports("module"));
+				if (hasESM) return;
+				var isZh = navigator.language && navigator.language.startsWith("zh");
+				var el = document.getElementById("browser-warning");
+				if (!el) return;
+				el.hidden = false;
+				el.style.cssText =
+					"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
+				var d = el.appendChild(document.createElement("div"));
+				var h = d.appendChild(document.createElement("h2"));
+				h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
+				h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
+				var p = d.appendChild(document.createElement("p"));
+				p.style.cssText = "margin:0 0 1em;color:#999";
+				p.appendChild(
+					document.createTextNode(
+						isZh
+							? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
+							: "Your browser cannot display this site. Please use the latest version of:",
+					),
+				);
+				p.appendChild(document.createElement("br"));
+				p.appendChild(document.createElement("br"));
+				var b = p.appendChild(document.createElement("strong"));
+				b.textContent = isZh
+					? "Chrome、Edge、Firefox 或 Safari"
+					: "Chrome, Edge, Firefox, or Safari";
+			})();
+		</script><style>
+			/* Reserve space for dynamically injected content to prevent CLS */
+			#site-avatar {
+				display: block;
+				min-width: 72px;
+				min-height: 72px;
+			}
+			.topbar {
+				min-height: 48px;
+			}
+			#page-home header hgroup h1 {
+				min-height: 1.6em;
+			}
+			#site-tagline {
+				min-height: 1.6em;
+			}
+			#links {
+				min-height: 40px;
+			}
+			.card-cover,
+			.page-content img,
+			.post-content img,
+			.reader-cover {
+				height: auto;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+			/* Keep the reader title's existing layout with a semantic h1. */
+			.post-reader-title {
+				margin: 0;
+				font-weight: normal;
+				unicode-bidi: normal;
+			}
+		</style><canvas id="meteor-canvas" role="presentation"></canvas><nav id="topbar" class="topbar"><button class="hamburger" id="hamburger" aria-expanded="false" aria-label="菜单"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="topbar-nav" id="topbar-nav" role="tablist"><a class="topbar-item active" href="/" role="tab" aria-selected="true"><i class="fa-solid fa-house"></i> 主页</a><a class="topbar-item" href="/about" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> 关于</a><a class="topbar-item" href="/links" role="tab" aria-selected="false"><i class="fa-solid fa-link"></i> 友链</a><a class="topbar-item" href="/timeline" role="tab" aria-selected="false"><i class="fa-solid fa-list"></i> 时间线</a><a class="topbar-item" href="/rss" role="tab" aria-selected="false"><i class="fa-solid fa-rss"></i> RSS</a></div><button class="topbar-search" id="topbar-search-btn" tabindex="0" aria-label="搜索文章"><i class="fa-solid fa-search" aria-hidden="true"></i></button></nav><main id="page-home" class="page"><script>(function(){const HOME_CONNECTED_STATE = "wdblogHomeConnected";
+
+			if (history.state?.[HOME_CONNECTED_STATE] === true) {
+				document.currentScript.parentElement.classList.add("home-connected", "home-widgets-visible");
+			}
+		})();</script><header><div class="home-profile"><div class="boot-msg">&gt; system booting... ok</div><hgroup><picture id="site-avatar"><img src="/img/avatar.webp" data-fallback="/img/avatar.png" alt="What_Damon" width="220" height="220" draggable="false" fetchpriority="high" /></picture><h1><span class="home-greeting">这里是 What_Damon</span></h1><p id="site-tagline">echo &quot;Damon Lu&quot; &gt; /dev/null</p></hgroup><nav class="group" id="links"><div class="button" id="social-github" title="Github"><i class="fa-brands fa-github"></i>Github</div><div class="button icon" id="social-bilibili" title="哔哩哔哩"><i class="fa-brands fa-bilibili"></i></div><div class="button icon" id="social-zhihu" title="知乎"><i class="fa-brands fa-zhihu"></i></div><div class="button icon" id="social-mail" title="邮件"><i class="fa-regular fa-envelope"></i></div></nav></div><a class="home-scroll-link" href="#project">向下浏览<span class="home-scroll-arrow" aria-hidden="true"></span></a></header><section id="project" tabindex="-1"><h2 id="heading-projects">项目</h2><div class="project-group" id="project-content" role="list"><div name="neoviolet" role="listitem" tabindex="0"><picture><img src="/img/neoviolet.webp" data-fallback="/img/neoviolet.png" alt="NeoViolet" loading="lazy"></picture><div class="info"><h3>NeoViolet</h3><p>终端音乐播放器</p></div></div><div name="cozyui-ex" role="listitem" tabindex="0"><picture><img src="/img/cozyui-ex.webp" data-fallback="/img/cozyui-ex.png" alt="CozyUI Ex" loading="lazy"></picture><div class="info"><h3>CozyUI Ex</h3><p>非官方 CozyUI+ Minecraft 资源包拓展</p></div></div></div></section><section id="post"><h2 id="heading-posts">文章</h2><div class="post load" role="feed" aria-busy="true"><div role="article" data-slug="welcome"><picture><img class="card-cover" data-src="/img/welcome.webp" data-fallback="/img/welcome.png" alt="" width="1880" height="1058" loading="lazy" decoding="async"></picture><span class="card-pin" role="img" aria-label="置顶"><i class="fa-solid fa-thumbtack"></i></span><h3><a class="card-link" href="/post/welcome">欢迎！！！！！</a></h3><p class="description">这里是 WhatDamon 的窝哟 肥肠欢迎来到我滴博客😜 请尽情滴浏览呀😉 本站须知 评论使用： - 评论功能使用了 Giscus！请遵守 Github Community Guidelineshttps://docs.github.</p><div class="card-tags"><button type="button" class="card-tag">Other</button></div><p class="info">2020 / 4 / 14</p></div><div role="article" data-slug="experienceAtWKUHACK26"><picture><img class="card-cover" data-src="/img/wkuHackBanner.webp" data-fallback="/img/wkuHackBanner.png" alt="" width="1000" height="560" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/experienceAtWKUHACK26">记一次 WKU HACK 2026 黑客松经历</a></h3><p class="description">以下文章以个人视角出发，部分可能涉及不准确的猜测，如果知道具体情况，欢迎指出 什么是 WKU HACK？ 它是一个由温州肯恩大学校方支持，温州肯恩大学 AI 社团组织，各个赞助商支持的面向校内的黑客松活动（至少是这一届），就像 Advent</p><div class="card-tags"><button type="button" class="card-tag">Hackathon</button><button type="button" class="card-tag">Life</button></div><p class="info">2026 / 9 / 12</p></div><div role="article" data-slug="alpineArm64UTM"><picture><img class="card-cover" data-src="/img/alpineUTM.webp" data-fallback="/img/alpineUTM.png" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/alpineArm64UTM">UTM 下 Alpine aarch64 + Sway 安装指南</a></h3><p class="description">序 Alpine Linux 是一个非常轻量化的 Linux 发行版。不同于传统发行版，它不使用 systemd、coreutils、glibc，而是使用 OpenRC、BusyBox、musl。好处是轻量，适合厌恶 systemd 的用户</p><div class="card-tags"><button type="button" class="card-tag">Linux</button><button type="button" class="card-tag">VirtualMachine</button></div><p class="info">2026 / 7 / 22</p></div><div role="article" data-slug="osxVmMigrate"><picture><img class="card-cover" data-src="/img/osxVmMigrate.webp" data-fallback="/img/osxVmMigrate.png" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/osxVmMigrate">macOS 虚拟机跨软件迁移指南</a></h3><p class="description">序 前情提要 如果不符合以下这几点要求，那么本文可能不适合你！ - 你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变 - 你必须对计算机有基本认识 - 你的主机系统是 macOS - 你有更换虚拟化软件的实际需求 - 你所使</p><div class="card-tags"><button type="button" class="card-tag">macOS</button><button type="button" class="card-tag">VirtualMachine</button></div><p class="info">2026 / 7 / 5</p></div><div role="article" data-slug="whyPiAgent"><picture><img class="card-cover" data-src="/img/whypiagent.webp" data-fallback="/img/whypiagent.png" alt="" width="1880" height="1058" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/whyPiAgent">为什么我选择 Pi Agent</a></h3><p class="description">序 2026 年初，一个名叫 Pi 智能体在开发者社区大受欢迎，在 OpenRouter 榜单中排名居高不下。它的作者 Mario Zechner（他也是知名游戏引擎 libGDX 的开发者）因&quot;讨厌所有现有的 Coding Agent&quot;，</p><div class="card-tags"><button type="button" class="card-tag">AI</button><button type="button" class="card-tag">Agent</button><button type="button" class="card-tag">Develop</button></div><p class="info">2026 / 7 / 2</p></div><div role="article" data-slug="useLiquidGlassIcon"><picture><img class="card-cover" data-src="/img/useLiquidGlassIcon.webp" data-fallback="/img/useLiquidGlassIcon.png" alt="" width="1693" height="1080" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/useLiquidGlassIcon">在 macOS 应用上使用液态玻璃图标保姆级教程</a></h3><p class="description">序言 2025 年苹果发布了 macOS Tahoe，引入了新的液态玻璃设计，同时也对图标进行了升级，可以进行更多的自定义，但是对于非 Xcode 项目而言，要成功应用这一套新的图标有不少阻碍，本文介绍一种方案，可以帮助大部分非 Xcode</p><div class="card-tags"><button type="button" class="card-tag">Develop</button><button type="button" class="card-tag">macOS</button></div><p class="info">2025 / 10 / 19</p></div><div role="article" data-slug="someArticlesTakenDownNotice"><picture><img class="card-cover" data-src="/img/no_cover.webp" data-fallback="/img/no_cover.png" alt="" width="3166" height="1781" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/someArticlesTakenDownNotice">关于部分文章下架须知</a></h3><p class="description">发生什么了？ 如你所见，我下架了大量本站的文章。 很高兴又各位的支持，但是坦白说，随着阅历的增多和一些其他原因，我愈发感觉这个博客的一些文章有点 silly （蠢的）。 例如大量未经证实的资料道听途说就直接公布，当然还有不少带有煽动性的言论</p><div class="card-tags"><button type="button" class="card-tag">ThisBlog</button></div><p class="info">2025 / 10 / 18</p></div><div role="article" data-slug="everythingChangeAtVBox710Beta1"><picture><img class="card-cover" data-src="/img/vbox710cover.webp" data-fallback="/img/vbox710cover.png" alt="" width="954" height="528" loading="lazy" decoding="async"></picture><h3><a class="card-link" href="/post/everythingChangeAtVBox710Beta1">一切都变了，关于 VirtualBox 7.1.0 BETA1</a></h3><p class="description">序 正式版很早就已经发布，大伙儿看一乐就行 !CAUTION 如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧</p><div class="card-tags"><button type="button" class="card-tag">Software</button><button type="button" class="card-tag">VirtualMachine</button></div><p class="info">2024 / 8 / 11</p></div><noscript><div role="article" data-slug="chinaDevCommunityProblems"><a href="/post/chinaDevCommunityProblems"><h3>中国开发社区的问题思考</h3></a><p>2024-08-09 [Thoughts, Develop]</p></div><div role="article" data-slug="eplNotAll"><a href="/post/eplNotAll"><h3>曾经的神级语言——易语言的陨落</h3></a><p>2022-12-18 [EPL, Thoughts]</p></div><div role="article" data-slug="NewNotepadInstall_W11S"><a href="/post/NewNotepadInstall_W11S"><h3>为正式版 Windows 11 安装新 Notepad（记事本）</h3></a><p>2021-12-12 [Windows, Software]</p></div><div role="article" data-slug="NewMediaPlayerInstall_W11S"><a href="/post/NewMediaPlayerInstall_W11S"><h3>为正式版 Windows 11 安装新 Media Player</h3></a><p>2021-11-21 [Windows, Software]</p></div><div role="article" data-slug="UpToWin11WithStopCode-WDF-VIOLATION"><a href="/post/UpToWin11WithStopCode-WDF-VIOLATION"><h3>升级到 Windows 11 后黑屏死机：WDF VIOLATION</h3></a><p>2021-10-05 [Windows, Experiences]</p></div><div role="article" data-slug="lanzou-share-error"><a href="/post/lanzou-share-error"><h3>蓝奏云链接无法访问？不存在的！</h3></a><p>2021-08-23 [Experiences]</p></div><div role="article" data-slug="bxmbandizipshi2apptj-1"><a href="/post/bxmbandizipshi2apptj-1"><h3>不想花钱买新版 Bandizip，试试这两款压缩软件</h3></a><p>2020-04-17 [Software, Recommendation]</p></div><div role="article" data-slug="yxhscqbdtool"><a href="/post/yxhscqbdtool"><h3>营销号生成器 - 本地版</h3></a><p>2020-04-16 [Software, EPL]</p></div><div role="article" data-slug="cleanerapptj-1"><a href="/post/cleanerapptj-1"><h3>推荐两款优秀的系统清理软件</h3></a><p>2020-04-15 [Software, Recommendation]</p></div><div role="article" data-slug="AppTJ-1"><a href="/post/AppTJ-1"><h3>推荐一下优秀的软件</h3></a><p>2020-04-15 [Software, Recommendation]</p></div></noscript></div><div class="post-more hide"></div></section></main><div id="search-overlay" class="hide" role="dialog" aria-modal="true" aria-label="搜索"><div class="search-panel"><div class="search-input-wrap"><span class="search-prompt" aria-hidden="true">></span><input type="text" id="search-input" class="search-input" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="search-results" aria-activedescendant="" placeholder="搜索文章..."><span class="search-hint">ESC</span></div><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div><div class="search-empty" id="search-empty" role="status">输入关键词开始搜索</div></div></div><footer><div class="hitokoto" id="hitokoto"></div><div id="footer-content"><p><a href='https://icp.gov.moe/?keyword=20224191'>萌 ICP 备 20224191 号</a></p><p>Copyright © Damon Lu 2020-2026</p><p>EOF</p></div><div class="dividing"></div></footer><div id="chat-root"></div></body></html>

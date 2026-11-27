@@ -1,138 +1,25 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>首页 — Damon 的软件博物馆</title><meta name="description" content="这里存放着我整理的复古软件、工具和资料。"><link rel="canonical" href="https://damon233.js.org/museum/"><link rel="icon" type="image/png" href="/img/museum_favicon.png"><link rel="apple-touch-icon" href="/img/museum_favicon.png"><meta name="theme-color" content="#000000"><meta property="og:type" content="website"><meta property="og:url" content="https://damon233.js.org/museum/"><meta property="og:title" content="首页 — Damon 的软件博物馆"><meta property="og:description" content="这里存放着我整理的复古软件、工具和资料。"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="首页 — Damon 的软件博物馆"><meta name="twitter:description" content="这里存放着我整理的复古软件、工具和资料。"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Collection","name":"首页 — Damon 的软件博物馆","description":"这里存放着我整理的复古软件、工具和资料。","url":"https://damon233.js.org/museum/","author":{"@type":"Person","name":"Damon Lu"}}</script><script id="museum-legacy-redirect" data-target="/museum/legacy/index.html">
+			(function () {
+				if (/(^|;\s*)legacy_optout=1(;|$)/.test(document.cookie)) return;
+				var hasModule = "noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement !== "undefined" &&
+					 typeof HTMLScriptElement.supports === "function" && HTMLScriptElement.supports("module"));
+				if (!hasModule || typeof Promise === "undefined" || typeof fetch === "undefined" ||
+					typeof Map === "undefined" || typeof Set === "undefined" ||
+					typeof MutationObserver === "undefined" || typeof DOMParser === "undefined") {
+					location.replace(document.getElementById("museum-legacy-redirect").getAttribute("data-target"));
+				}
+			})();
+		</script><script>(function(){const bookmarks = {"0":"/museum/0-egg","1":"/museum/1-flash1.0/","2":"/museum/2-ppt1.0/","3":"/museum/3-netants","4":"/museum/4-rainmeter","6":"/museum/5-appleworks6win","0-egg":"/museum/0-egg","5-appleworks6win":"/museum/5-appleworks6win","4-rainmeter":"/museum/4-rainmeter","3-netants":"/museum/3-netants","2-ppt1.0":"/museum/2-ppt1.0/","1-flash1.0":"/museum/1-flash1.0/"};
 
-    <title>Damon 的软件博物馆</title>
-    <meta name="description" content="复古软件、工具和资料的数字化博物馆" />
-    <meta name="keywords" content="软件博物馆,复古软件,数字考古" />
-    <link rel="canonical" href="https://damon233.js.org/museum/" />
-    <link rel="icon" type="image/png" href="/img/museum_favicon.png" />
-    <link rel="apple-touch-icon" href="/img/museum_favicon.png" />
-    <meta name="theme-color" content="#000000" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://damon233.js.org/museum/" />
-    <meta property="og:title" content="Damon 的软件博物馆" />
-    <meta property="og:description" content="复古软件、工具和资料的数字化博物馆" />
-    <meta property="og:locale" content="zh_CN" />
-
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Damon 的软件博物馆" />
-    <meta name="twitter:description" content="复古软件、工具和资料的数字化博物馆" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Collection",
-        "name": "Damon 的软件博物馆",
-        "description": "复古软件、工具和资料的数字化博物馆",
-        "url": "https://damon233.js.org/museum/",
-        "author": {
-          "@type": "Person",
-          "name": "What_Damon"
-        }
-      }
-    </script>
-    <script type="module" crossorigin src="/museum/assets/index-DdRpPUU0.js"></script>
-    <link rel="stylesheet" crossorigin href="/museum/assets/index-Bxn1XZ51.css">
-  </head>
-  <body>
-    <script>
-      (function () {
-        // Check optout cookie
-        if (document.cookie.includes("legacy_optout=1")) return;
-
-        function redirectToLegacy() {
-          var path = window.location.pathname;
-          // Already on legacy? Don't redirect
-          if (path.startsWith("/museum/legacy/")) return;
-
-          // Normalize trailing slash
-          if (path.length > 1 && path.charAt(path.length - 1) === "/") {
-            path = path.slice(0, -1);
-          }
-
-          // Redirect to the matching legacy article, or index as fallback
-          var redirects = {
-            "/museum/1-flash1.0": "/museum/legacy/1-flash1.0.html",
-            "/museum/2-ppt1.0": "/museum/legacy/2-ppt1.0.html",
-            "/museum/3-netants": "/museum/legacy/3-netants.html",
-            "/museum/4-rainmeter": "/museum/legacy/4-rainmeter.html",
-            "/museum/5-appleworks6win": "/museum/legacy/5-appleworks6win.html",
-          };
-          var target = redirects[path] || "/museum/legacy/index.html";
-          location.assign(target);
-        }
-
-        var hasESM =
-          "noModule" in document.createElement("script") ||
-          (typeof HTMLScriptElement !== "undefined" &&
-            typeof HTMLScriptElement.supports === "function" &&
-            HTMLScriptElement.supports("module"));
-
-        if (!hasESM) {
-          redirectToLegacy();
-          return;
-        }
-
-        var missing = [];
-        if (Promise === undefined) missing.push("Promise");
-        if (fetch === undefined) missing.push("fetch()");
-        if (Map === undefined || Set === undefined) missing.push("Map/Set");
-        if (MutationObserver === undefined) missing.push("MutationObserver");
-        if (DOMParser === undefined) missing.push("DOMParser");
-
-        if (missing.length > 0) {
-          redirectToLegacy();
-        }
-      })();
-    </script>
-
-    <main>
-      <div class="window">
-        <div class="title-bar">
-          <div class="title-bar-text"></div>
-          <div class="title-bar-controls">
-            <button aria-label="Close"></button>
-          </div>
-        </div>
-        <div class="window-body" id="app"></div>
-      </div>
-      <script>
-        // Rafgraph redirect restore — decode query string back to museum path
-        // Must run BEFORE the SPA module script
-        (function () {
-          var q = location.search.slice(1);
-          if (q && q.charAt(0) === "/") {
-            var path = q,
-              query = "",
-              hash = location.hash;
-            var ampIndex = q.indexOf("&");
-            if (ampIndex !== -1) {
-              path = q.slice(0, ampIndex);
-              query = q.slice(ampIndex + 1).replace(/~and~/g, "&");
-            }
-            // Remove leading slash — /museum/ already has it
-            if (path.charAt(0) === "/") path = path.slice(1);
-            // Normalize before restoring: collapse duplicate slashes and strip
-            // trailing slash so /museum/<slug>/ resolves to the article
-            path = path.replace(/\/{2,}/g, "/");
-            if (path.length > 1 && path.charAt(path.length - 1) === "/") {
-              path = path.slice(0, -1);
-            }
-            history.replaceState(
-              null,
-              null,
-              "/museum/" + path + (query ? "?" + query : "") + hash,
-            );
-          }
-        })();
-      </script>
-    </main>
-  </body>
-</html>
+			(function () {
+				if (location.search.indexOf("?/") !== 0) return;
+				var parts = location.search.slice(2).split("&");
+				var slug;
+				try { slug = decodeURIComponent(parts.shift() || "").replace(/^\/+|\/+$/g, ""); }
+				catch (_) { return; }
+				if (!Object.prototype.hasOwnProperty.call(bookmarks, slug)) return;
+				var query = parts.join("&").replace(/~and~/g, "&");
+				location.replace(bookmarks[slug] + (query ? "?" + query : "") + location.hash);
+			})();
+		})();</script><link rel="stylesheet" href="/_astro/Museum.mhMyCc_q.css"></head><body><main><div class="window"><div class="title-bar"><div class="title-bar-text">首页</div><div class="title-bar-controls"><button aria-label="Close"></button></div></div><div class="window-body" id="app"><div class="welcome-panel"><div class="welcome-icon"><img src="/museum/icons/win98_info.png" alt="" width="32" height="32"></div><div class="welcome-text"><h1>欢迎来到 Damon 的软件博物馆</h1><p>这里存放着我整理的复古软件、工具和资料。</p><p class="welcome-hint">点击下方展品标题开始参观</p></div></div><div class="marquee-container sunken-panel"><div class="marquee-track" id="marquee-track"><span> · UNDER CONSTRUCTION · 正在施工 · </span></div></div><fieldset><legend>你知道吗</legend><ul class="trivia-list"><li class="trivia-item"><img src="/museum/icons/win98_question.png" class="trivia-icon" alt="" width="16" height="16"><div class="trivia-body"><strong class="trivia-question">JavaScript 用了多久被设计出来？</strong><p class="trivia-answer">Brendan Eich 在 1995 年仅用了 <strong>10 天</strong> 就设计出了 JavaScript 的第一个版本。</p></div></li></ul></fieldset><fieldset><legend>展品列表</legend><ul class="article-list"><li class="article-item"><a class="article-link" href="/museum/5-appleworks6win"><span class="article-head"><span class="article-title">AppleWorks 6 for Windows</span></span><span class="article-desc">奇奇怪怪的办公套件</span></a></li><li class="article-item"><a class="article-link" href="/museum/4-rainmeter"><span class="article-head"><span class="article-title">Rainmeter</span></span><span class="article-desc">一个优秀的老牌 Windows 美化工具</span></a></li><li class="article-item"><a class="article-link" href="/museum/3-netants"><span class="article-head"><span class="article-title">NetAnts 网络蚂蚁</span></span><span class="article-desc">单点多线程下载器之祖</span></a></li><li class="article-item"><a class="article-link" href="/museum/2-ppt1.0/"><span class="article-head"><span class="article-title">Forethought PowerPoint 1.0</span></span><span class="article-desc">文档自此变得灵动直观</span></a></li><li class="article-item"><a class="article-link" href="/museum/1-flash1.0/"><span class="article-head"><span class="article-title">FutureSplash Animator</span></span><span class="article-desc">窄带时代的华丽</span></a></li></ul></fieldset><p class="index-footer">共 5 件展品 · 单击标题查看详情</p><div class="statusbar"><p class="statusbar-text"><a id="dmca-link" href="mailto:whatdamon@damon233.top?subject=[DMCA-DSM]:">DMCA</a> · <a id="survey-link" href="https://wj.qq.com/s2/11298817/0deb/" target="_blank">反馈</a></p><p class="statusbar-text statusbar-copyright">© 2026 Damon Lu | <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></p></div></div></div></main><script type="module" src="/_astro/Museum.astro_astro_type_script_index_0_lang.CVIw_Pc_.js"></script></body></html><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.Bd1zFOU6.js"></script>

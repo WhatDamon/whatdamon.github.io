@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title id="site-title">友链</title><meta name="description" content="本站与我的信息 - 名称：WhatDamon 的窝 - 链接：damon233.js.org - 描述：WhatDamon 的互联网小角落 - 昵称：WhatDamon、Damon Lu - 头像：https://damon233.js.o" id="site-desc"><meta name="keywords" content="blog,个人博客,技术,软件,编程"><link rel="icon" type="image/png" href="/img/favicon.png" id="site-favicon"><link rel="alternate" type="application/atom+xml" title="What_Damon 的窝" href="/atom.xml"><link rel="preconnect" href="https://v1.hitokoto.cn"><link rel="dns-prefetch" href="https://v1.hitokoto.cn"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://damon233.js.org/links"><meta property="og:title" content="友链"><meta property="og:description" content="本站与我的信息 - 名称：WhatDamon 的窝 - 链接：damon233.js.org - 描述：WhatDamon 的互联网小角落 - 昵称：WhatDamon、Damon Lu - 头像：https://damon233.js.o"><meta property="og:image" content="https://damon233.js.org/img/favicon.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="友链"><meta name="twitter:description" content="本站与我的信息 - 名称：WhatDamon 的窝 - 链接：damon233.js.org - 描述：WhatDamon 的互联网小角落 - 昵称：WhatDamon、Damon Lu - 头像：https://damon233.js.o"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://damon233.js.org/#person","name":"What_Damon","url":"https://damon233.js.org/","jobTitle":"Developer","sameAs":["https://github.com/WhatDamon"]},{"@type":"WebSite","@id":"https://damon233.js.org/#website","url":"https://damon233.js.org/","name":"What_Damon 的窝","description":"What_Damon 的个人网站，塞满了杂七杂八的东西","inLanguage":"zh-CN","publisher":{"@id":"https://damon233.js.org/#person"}},{"@type":"WebPage","@id":"https://damon233.js.org/links#webpage","name":"友链","description":"本站与我的信息 - 名称：WhatDamon 的窝 - 链接：damon233.js.org - 描述：WhatDamon 的互联网小角落 - 昵称：WhatDamon、Damon Lu - 头像：https://damon233.js.o","isPartOf":{"@id":"https://damon233.js.org/#website"}}]}</script><link rel="canonical" href="https://damon233.js.org/links"><script>
+			(function () {
+				var q = location.search.substring(1);
+				if (!q.startsWith("/")) return;
+				var ampIndex = q.indexOf("&");
+				if (ampIndex !== -1) q = q.substring(0, ampIndex);
+				var path;
+				try { path = "/" + decodeURIComponent(q).replace(/^\/+/, ""); } catch { return; }
+				path = path.replace(/\/{2,}/g, "/");
+				if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+					path = path.slice(0, -1);
+				}
+				var KNOWN = ["/","/404","/about","/downloads","/links","/museum","/post/AppTJ-1","/post/NewMediaPlayerInstall_W11S","/post/NewNotepadInstall_W11S","/post/UpToWin11WithStopCode-WDF-VIOLATION","/post/alpineArm64UTM","/post/bxmbandizipshi2apptj-1","/post/chinaDevCommunityProblems","/post/cleanerapptj-1","/post/eplNotAll","/post/everythingChangeAtVBox710Beta1","/post/experienceAtWKUHACK26","/post/lanzou-share-error","/post/osxVmMigrate","/post/someArticlesTakenDownNotice","/post/useLiquidGlassIcon","/post/welcome","/post/whyPiAgent","/post/yxhscqbdtool","/rss","/tag/AI","/tag/Agent","/tag/Develop","/tag/EPL","/tag/Experiences","/tag/Hackathon","/tag/Life","/tag/Linux","/tag/Other","/tag/Recommendation","/tag/Software","/tag/ThisBlog","/tag/Thoughts","/tag/VirtualMachine","/tag/Windows","/tag/macOS","/timeline"];
+				var encoded = path.split("/").map(encodeURIComponent).join("/");
+				if (KNOWN.indexOf(encoded) !== -1) location.replace(encoded + location.hash);
+				else history.replaceState(null, "", location.pathname + location.hash);
+			})();
+		</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DkFkbo_w.js"></script><link rel="stylesheet" href="/_astro/Base.CTV6QFfq.css"></head><body><div id="browser-warning" hidden role="alert"></div><script>
+			(function () {
+				var hasESM =
+					"noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement.supports === "function" &&
+						HTMLScriptElement.supports("module"));
+				if (hasESM) return;
+				var isZh = navigator.language && navigator.language.startsWith("zh");
+				var el = document.getElementById("browser-warning");
+				if (!el) return;
+				el.hidden = false;
+				el.style.cssText =
+					"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
+				var d = el.appendChild(document.createElement("div"));
+				var h = d.appendChild(document.createElement("h2"));
+				h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
+				h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
+				var p = d.appendChild(document.createElement("p"));
+				p.style.cssText = "margin:0 0 1em;color:#999";
+				p.appendChild(
+					document.createTextNode(
+						isZh
+							? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
+							: "Your browser cannot display this site. Please use the latest version of:",
+					),
+				);
+				p.appendChild(document.createElement("br"));
+				p.appendChild(document.createElement("br"));
+				var b = p.appendChild(document.createElement("strong"));
+				b.textContent = isZh
+					? "Chrome、Edge、Firefox 或 Safari"
+					: "Chrome, Edge, Firefox, or Safari";
+			})();
+		</script><style>
+			/* Reserve space for dynamically injected content to prevent CLS */
+			#site-avatar {
+				display: block;
+				min-width: 72px;
+				min-height: 72px;
+			}
+			.topbar {
+				min-height: 48px;
+			}
+			#page-home header hgroup h1 {
+				min-height: 1.6em;
+			}
+			#site-tagline {
+				min-height: 1.6em;
+			}
+			#links {
+				min-height: 40px;
+			}
+			.card-cover,
+			.page-content img,
+			.post-content img,
+			.reader-cover {
+				height: auto;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+			/* Keep the reader title's existing layout with a semantic h1. */
+			.post-reader-title {
+				margin: 0;
+				font-weight: normal;
+				unicode-bidi: normal;
+			}
+		</style><canvas id="meteor-canvas" role="presentation"></canvas><nav id="topbar" class="topbar"><button class="hamburger" id="hamburger" aria-expanded="false" aria-label="菜单"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="topbar-nav" id="topbar-nav" role="tablist"><a class="topbar-item" href="/" role="tab" aria-selected="false"><i class="fa-solid fa-house"></i> 主页</a><a class="topbar-item" href="/about" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> 关于</a><a class="topbar-item active" href="/links" role="tab" aria-selected="true"><i class="fa-solid fa-link"></i> 友链</a><a class="topbar-item" href="/timeline" role="tab" aria-selected="false"><i class="fa-solid fa-list"></i> 时间线</a><a class="topbar-item" href="/rss" role="tab" aria-selected="false"><i class="fa-solid fa-rss"></i> RSS</a></div><button class="topbar-search" id="topbar-search-btn" tabindex="0" aria-label="搜索文章"><i class="fa-solid fa-search" aria-hidden="true"></i></button></nav><h1 class="sr-only" data-page-heading>友链</h1><main id="page-links" class="page" role="region"><div class="links-cards" id="links-cards"><a class="link-card" href="https://github.com/AuroraStudio-aurorast" target="_blank" rel="noopener noreferrer" aria-label="AuroraStudio GitHub：团队 GitHub 主页"><picture><img src="/img/ast.webp" data-fallback="/img/ast.png" alt="AuroraStudio GitHub" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">AuroraStudio GitHub</div><div class="link-card-desc">团队 GitHub 主页</div></div></a><a class="link-card" href="https://suntrise.github.io/" target="_blank" rel="noopener noreferrer" aria-label="SUNTRISE 的小站：一起做过一些小项目的朋友"><picture><img src="/img/suntrise1.webp" data-fallback="/img/suntrise1.png" alt="SUNTRISE 的小站" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">SUNTRISE 的小站</div><div class="link-card-desc">一起做过一些小项目的朋友</div></div></a><a class="link-card" href="https://blog.mizukoud.icu/" target="_blank" rel="noopener noreferrer" aria-label="Cydonile 榅枋茶馆：Mizukoud 的新站"><picture><img src="/img/cydonile.webp" data-fallback="/img/cydonile.png" alt="Cydonile 榅枋茶馆" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">Cydonile 榅枋茶馆</div><div class="link-card-desc">Mizukoud 的新站</div></div></a><a class="link-card" href="https://zw.mb233.net/" target="_blank" rel="noopener noreferrer" aria-label="NoobArchive：Mizukoud 的旧站"><picture><img src="/img/zhuwin2.webp" data-fallback="/img/zhuwin2.jpg" alt="NoobArchive" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">NoobArchive</div><div class="link-card-desc">Mizukoud 的旧站</div></div></a><a class="link-card" href="https://blog.dimeta.top/" target="_blank" rel="noopener noreferrer" aria-label="洛元(砂纸)の小屋：兴趣类似但更厉害的同届校友"><picture><img src="/img/luorix.webp" data-fallback="/img/luorix.jpg" alt="洛元(砂纸)の小屋" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">洛元(砂纸)の小屋</div><div class="link-card-desc">兴趣类似但更厉害的同届校友</div></div></a><a class="link-card" href="https://yzcf.top/" target="_blank" rel="noopener noreferrer" aria-label="Leo Jia 的小站：高校学生 + 全栈大佬 + 朋友"><picture><img src="/img/leojia.webp" data-fallback="/img/leojia.jpg" alt="Leo Jia 的小站" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">Leo Jia 的小站</div><div class="link-card-desc">高校学生 + 全栈大佬 + 朋友</div></div></a><a class="link-card" href="https://flysoftbeta.top/" target="_blank" rel="noopener noreferrer" aria-label="Flysoft's Blog：不知道第几次给他换友链 URL 了"><picture><img src="/img/flysoft.webp" data-fallback="/img/flysoft.jpg" alt="Flysoft's Blog" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">Flysoft&#39;s Blog</div><div class="link-card-desc">不知道第几次给他换友链 URL 了</div></div></a><a class="link-card" href="https://iruanp.com/" target="_blank" rel="noopener noreferrer" aria-label="软盘君的主页：AuroraStudio 成员"><picture><img src="/img/iru.webp" data-fallback="/img/iru.jpeg" alt="软盘君的主页" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">软盘君的主页</div><div class="link-card-desc">AuroraStudio 成员</div></div></a><a class="link-card" href="https://damon233.ysepan.com/" target="_blank" rel="noopener noreferrer" aria-label="个人永硕 E 盘：陈年文件存档, 访问密码: 114514"><picture><img src="/img/ys168.webp" data-fallback="/img/ys168.png" alt="个人永硕 E 盘" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">个人永硕 E 盘</div><div class="link-card-desc">陈年文件存档, 访问密码: 114514</div></div></a><a class="link-card" href="/museum/" target="_blank" rel="noopener noreferrer" aria-label="Damon 的软件博物馆：个人的软件博物馆"><picture><img src="/img/museum_favicon.webp" data-fallback="/img/museum_favicon.png" alt="Damon 的软件博物馆" class="link-card-img" loading="lazy" /></picture><div class="link-card-text"><div class="link-card-name">Damon 的软件博物馆</div><div class="link-card-desc">个人的软件博物馆</div></div></a></div><div class="page-content" id="links-page-content"><h2 id="本站与我的信息">本站与我的信息</h2>
+<blockquote>
+<ul>
+<li>名称：What_Damon 的窝</li>
+<li>链接：damon233.js.org</li>
+<li>描述：What_Damon 的互联网小角落</li>
+<li>昵称：What_Damon、Damon Lu</li>
+<li>头像：<a href="https://damon233.js.org/img/avatar.png">https://damon233.js.org/img/avatar.png</a></li>
+</ul>
+</blockquote>
+<h2 id="申请友链">申请友链</h2>
+<p><a href="mailto:whatdamon@damon233.top?subject=%5BFriend-Link-Request%5D%3A%20%7B%E8%AF%B7%E5%A1%AB%E5%85%A5%E7%BD%91%E7%AB%99%E5%90%8D%E7%A7%B0%7D&amp;body=-%20%E5%90%8D%E7%A7%B0%EF%BC%9A%7B%E7%BD%91%E7%AB%99%E5%90%8D%E7%A7%B0%7D%0A-%20%E6%8F%8F%E8%BF%B0%EF%BC%9A%7B%E7%BD%91%E9%A1%B5%E6%8F%8F%E8%BF%B0%7D%0A-%20%E9%93%BE%E6%8E%A5%EF%BC%9A%7B%E7%BD%91%E7%AB%99%E9%93%BE%E6%8E%A5%7D%0A-%20%E5%9B%BE%E7%89%87%EF%BC%9A%7B%E5%B8%8C%E6%9C%9B%E5%B1%95%E5%87%BA%E7%9A%84%E5%9B%BE%E7%89%87%7D%0A%0A%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%B3%E8%AF%B7%EF%BC%9A">点击此处发送申请邮件</a></p>
+<p>谢绝以下性质的申请：</p>
+<ul>
+<li>纯商业推广</li>
+<li>内容农场</li>
+<li>机械化批量互链</li>
+</ul>
+<p>另外，友链申请通过后，我更希望与你认识：我不太希望让我和你之间的联系用脆弱的友链强行支撑</p>
+<p>若友链不合预期，会回信说明，对于过期友链（例如网站不可达）会择时删除</p>
+</div></main><div id="search-overlay" class="hide" role="dialog" aria-modal="true" aria-label="搜索"><div class="search-panel"><div class="search-input-wrap"><span class="search-prompt" aria-hidden="true">></span><input type="text" id="search-input" class="search-input" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="search-results" aria-activedescendant="" placeholder="搜索文章..."><span class="search-hint">ESC</span></div><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div><div class="search-empty" id="search-empty" role="status">输入关键词开始搜索</div></div></div><footer><div class="hitokoto" id="hitokoto"></div><div id="footer-content"><p><a href='https://icp.gov.moe/?keyword=20224191'>萌 ICP 备 20224191 号</a></p><p>Copyright © Damon Lu 2020-2026</p><p>EOF</p></div><div class="dividing"></div></footer><div id="chat-root"></div></body></html>

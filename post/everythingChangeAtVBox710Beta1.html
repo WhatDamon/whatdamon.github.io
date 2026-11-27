@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title id="site-title">一切都变了，关于 VirtualBox 7.1.0 BETA1</title><meta name="description" content="序 正式版很早就已经发布，大伙儿看一乐就行 !CAUTION 如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧" id="site-desc"><meta name="keywords" content="blog,个人博客,技术,软件,编程"><link rel="icon" type="image/png" href="/img/favicon.png" id="site-favicon"><link rel="alternate" type="application/atom+xml" title="What_Damon 的窝" href="/atom.xml"><link rel="preconnect" href="https://v1.hitokoto.cn"><link rel="dns-prefetch" href="https://v1.hitokoto.cn"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://damon233.js.org/post/everythingChangeAtVBox710Beta1"><meta property="og:title" content="一切都变了，关于 VirtualBox 7.1.0 BETA1"><meta property="og:description" content="序 正式版很早就已经发布，大伙儿看一乐就行 !CAUTION 如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧"><meta property="og:image" content="https://damon233.js.org/img/vbox710cover.png"><meta property="article:published_time" content="2024-08-11"><meta property="article:tag" content="Software"><meta property="article:tag" content="VirtualMachine"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="一切都变了，关于 VirtualBox 7.1.0 BETA1"><meta name="twitter:description" content="序 正式版很早就已经发布，大伙儿看一乐就行 !CAUTION 如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://damon233.js.org/#person","name":"What_Damon","url":"https://damon233.js.org/","jobTitle":"Developer","sameAs":["https://github.com/WhatDamon"]},{"@type":"WebSite","@id":"https://damon233.js.org/#website","url":"https://damon233.js.org/","name":"What_Damon 的窝","description":"What_Damon 的个人网站，塞满了杂七杂八的东西","inLanguage":"zh-CN","publisher":{"@id":"https://damon233.js.org/#person"}},{"@type":"BlogPosting","@id":"https://damon233.js.org/post/everythingChangeAtVBox710Beta1#article","headline":"一切都变了，关于 VirtualBox 7.1.0 BETA1","description":"序 正式版很早就已经发布，大伙儿看一乐就行 !CAUTION 如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧","datePublished":"2024-08-11","dateModified":"2024-08-11","author":{"@id":"https://damon233.js.org/#person"},"publisher":{"@id":"https://damon233.js.org/#person"},"image":"https://damon233.js.org/img/vbox710cover.png","mainEntityOfPage":"https://damon233.js.org/post/everythingChangeAtVBox710Beta1","keywords":"Software,VirtualMachine","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","@id":"https://damon233.js.org/post/everythingChangeAtVBox710Beta1#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://damon233.js.org/"},{"@type":"ListItem","position":2,"name":"一切都变了，关于 VirtualBox 7.1.0 BETA1","item":"https://damon233.js.org/post/everythingChangeAtVBox710Beta1"}]}]}</script><link rel="canonical" href="https://damon233.js.org/post/everythingChangeAtVBox710Beta1"><script>
+			(function () {
+				var q = location.search.substring(1);
+				if (!q.startsWith("/")) return;
+				var ampIndex = q.indexOf("&");
+				if (ampIndex !== -1) q = q.substring(0, ampIndex);
+				var path;
+				try { path = "/" + decodeURIComponent(q).replace(/^\/+/, ""); } catch { return; }
+				path = path.replace(/\/{2,}/g, "/");
+				if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+					path = path.slice(0, -1);
+				}
+				var KNOWN = ["/","/404","/about","/downloads","/links","/museum","/post/AppTJ-1","/post/NewMediaPlayerInstall_W11S","/post/NewNotepadInstall_W11S","/post/UpToWin11WithStopCode-WDF-VIOLATION","/post/alpineArm64UTM","/post/bxmbandizipshi2apptj-1","/post/chinaDevCommunityProblems","/post/cleanerapptj-1","/post/eplNotAll","/post/everythingChangeAtVBox710Beta1","/post/experienceAtWKUHACK26","/post/lanzou-share-error","/post/osxVmMigrate","/post/someArticlesTakenDownNotice","/post/useLiquidGlassIcon","/post/welcome","/post/whyPiAgent","/post/yxhscqbdtool","/rss","/tag/AI","/tag/Agent","/tag/Develop","/tag/EPL","/tag/Experiences","/tag/Hackathon","/tag/Life","/tag/Linux","/tag/Other","/tag/Recommendation","/tag/Software","/tag/ThisBlog","/tag/Thoughts","/tag/VirtualMachine","/tag/Windows","/tag/macOS","/timeline"];
+				var encoded = path.split("/").map(encodeURIComponent).join("/");
+				if (KNOWN.indexOf(encoded) !== -1) location.replace(encoded + location.hash);
+				else history.replaceState(null, "", location.pathname + location.hash);
+			})();
+		</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DkFkbo_w.js"></script><link rel="stylesheet" href="/_astro/Base.CTV6QFfq.css"></head><body><div id="browser-warning" hidden role="alert"></div><script>
+			(function () {
+				var hasESM =
+					"noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement.supports === "function" &&
+						HTMLScriptElement.supports("module"));
+				if (hasESM) return;
+				var isZh = navigator.language && navigator.language.startsWith("zh");
+				var el = document.getElementById("browser-warning");
+				if (!el) return;
+				el.hidden = false;
+				el.style.cssText =
+					"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
+				var d = el.appendChild(document.createElement("div"));
+				var h = d.appendChild(document.createElement("h2"));
+				h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
+				h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
+				var p = d.appendChild(document.createElement("p"));
+				p.style.cssText = "margin:0 0 1em;color:#999";
+				p.appendChild(
+					document.createTextNode(
+						isZh
+							? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
+							: "Your browser cannot display this site. Please use the latest version of:",
+					),
+				);
+				p.appendChild(document.createElement("br"));
+				p.appendChild(document.createElement("br"));
+				var b = p.appendChild(document.createElement("strong"));
+				b.textContent = isZh
+					? "Chrome、Edge、Firefox 或 Safari"
+					: "Chrome, Edge, Firefox, or Safari";
+			})();
+		</script><style>
+			/* Reserve space for dynamically injected content to prevent CLS */
+			#site-avatar {
+				display: block;
+				min-width: 72px;
+				min-height: 72px;
+			}
+			.topbar {
+				min-height: 48px;
+			}
+			#page-home header hgroup h1 {
+				min-height: 1.6em;
+			}
+			#site-tagline {
+				min-height: 1.6em;
+			}
+			#links {
+				min-height: 40px;
+			}
+			.card-cover,
+			.page-content img,
+			.post-content img,
+			.reader-cover {
+				height: auto;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+			/* Keep the reader title's existing layout with a semantic h1. */
+			.post-reader-title {
+				margin: 0;
+				font-weight: normal;
+				unicode-bidi: normal;
+			}
+		</style><canvas id="meteor-canvas" role="presentation"></canvas><nav id="topbar" class="topbar"><button class="hamburger" id="hamburger" aria-expanded="false" aria-label="菜单"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="topbar-nav" id="topbar-nav" role="tablist"><a class="topbar-item" href="/" role="tab" aria-selected="false"><i class="fa-solid fa-house"></i> 主页</a><a class="topbar-item" href="/about" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> 关于</a><a class="topbar-item" href="/links" role="tab" aria-selected="false"><i class="fa-solid fa-link"></i> 友链</a><a class="topbar-item" href="/timeline" role="tab" aria-selected="false"><i class="fa-solid fa-list"></i> 时间线</a><a class="topbar-item" href="/rss" role="tab" aria-selected="false"><i class="fa-solid fa-rss"></i> RSS</a></div><button class="topbar-search" id="topbar-search-btn" tabindex="0" aria-label="搜索文章"><i class="fa-solid fa-search" aria-hidden="true"></i></button></nav><main id="post-reader" aria-label="文章阅读器"><div class="post-reader-header" role="toolbar" aria-label="阅读工具栏"><button class="back-button" id="post-back" aria-label="返回主页"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回</button><h1 class="post-reader-title" id="reader-title">一切都变了，关于 VirtualBox 7.1.0 BETA1</h1><div class="reader-header-tags" id="reader-header-tags"><span class="reader-tag">Software</span><span class="reader-tag">VirtualMachine</span></div><span class="post-reader-label">2024 / 8 / 11 ▶ ~3&#39;</span><button class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-label="切换目录"><i class="fa-solid fa-list" aria-hidden="true"></i></button><div class="reading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="阅读进度"><div class="reading-progress-bar" id="progress-bar"></div></div></div><div class="post-reader-meta"><picture><source type="image/webp" srcset="/img/vbox710cover-reader-640.webp 640w, /img/vbox710cover.webp 954w" sizes="(max-width: 1000px) calc(100vw - 120px), 880px"><img class="reader-cover" src="/img/vbox710cover.png" alt="" width="954" height="528" decoding="async"></picture></div><article class="post-content" tabindex="0"><!--POST_BODY_START--><h1 id="序">序</h1>
+<blockquote>
+<p>正式版很早就已经发布，大伙儿看一乐就行</p>
+</blockquote>
+<div class="markdown-alert markdown-alert-caution">
+<p class="markdown-alert-title"><svg class="octicon octicon-stop mr-2" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
+<p>如果你是企业用户，不推荐使用 VirtualBox 7.1+，更别结合拓展包！神必甲骨文的更新的相关许可证，不管是否评估都可以向你索要商业授权费！看看远处的 QEMU/KVM 吧...</p>
+</div>
+<p>估计很多人都没意识到 VBox 悄悄更新了这个新测试版本，它在主页新闻中只字未提。</p>
+<p>不管这么多，先看看这是什么玩意！</p>
+<h1 id="主">主</h1>
+<h2 id="时代变啦">时代变啦！！！</h2>
+<p>第一条绝对要重磅一点，VBox 换图标了！</p>
+<p><img src="https://149366088.v2.pressablecdn.com/wp-content/uploads/2024/07/virtualbox-new-logo-1.jpg" alt="新图标！图源 OMG! Ubuntu" loading="lazy"></p>
+<p>个人感觉缺乏辨识度，稍微还有点小丑，但最少看起来简单了很多，即便在当初 7.0 发布的时候格格不入的设计风格就让我预见到 VBox 必然会改图标</p>
+<p>当然这个更改也有牺牲，首当其冲的就是长期以来一直很有设计感的传统 BIOS 启动图标变得更加平庸：</p>
+<p><picture><img src="/img/vbox710b1bios.webp" alt="新BIOS" data-fallback="/img/vbox710b1bios.png" loading="lazy" width="643" height="593"></picture></p>
+<p>当然受到影响的还有关于界面：</p>
+<p><picture><img src="/img/vbox710about.webp" alt="关于界面" data-fallback="/img/vbox710about.png" loading="lazy" width="897" height="600"></picture></p>
+<h2 id="新框架">新框架</h2>
+<p>看上面的关于界面是否关注到了一个小细节？</p>
+<p>没错，VirtualBox 终于用上了 Qt6，非常巧的是，Qt6.5 这个版本正是去年官方论坛一个请求Qt更新时提到的大版本号，不算过时，即便最新版本已经来到了 Qt6.7</p>
+<p>对于使用深色模式且 DPI 不是 100 的整数倍的用户而言，这一次更新变化可谓巨大，尤其是对于Windows 用户而言，标题栏终于变成黑色了，UI 尺寸终于正常了</p>
+<p>当然新框架下 UI 也被修改了，比如设置界面，多出了 Basic（基础）和 Expert（专家）两个模式，前者提供的设置项更加基础，并且设置的页面内容被放在了同一页，这点见仁见智了。不过新加的搜索功能的确对新用户非常友好</p>
+<p><picture><img src="/img/vbox711newsettings.webp" alt="新设置" data-fallback="/img/vbox711newsettings.png" loading="lazy" width="885" height="544"></picture></p>
+<h2 id="Apple-Silicon用户狂喜系列">Apple Silicon用户狂喜系列</h2>
+<p>VBox 7.1 版本正式支持 Apple Silicon，现在用户可以在搭载M系列直接处理器的 Mac 上虚拟化Linux和BSD虚拟机，Windows on Arm 没人测试，也不知道</p>
+<p>不过对于直接虚拟化这件事情，x86-on-ARM 并不支持 OOTB，即便可以手动开启，但启用性能会变差，尤其是带有图形界面的虚拟机操作系统而言。</p>
+<p>只不过什么时候推出适用于 Windows on Arm 和 Linux Arm 的 VBox？最少 macOS 这一步已经走出来了</p>
+<h2 id="Linux-用户狂喜系列">Linux 用户狂喜系列</h2>
+<p>这一次，VBox 终于支持 Wayland 主机与虚拟机之间的剪贴板共享了，即便 Wayland 未来替换掉 X11 还有很长的路，但这也是好兆头之一</p>
+<p>其他的，更完善的新内核支持这些废话也没必要多说了</p>
+<h2 id="其他无关紧要的小更新">其他无关紧要的小更新</h2>
+<ol>
+<li>改进了屏幕录制性能</li>
+<li>远程桌面扩展证书改进</li>
+<li>NAT 使用了支持 IPv6 的新引擎</li>
+<li>EFI 添加了 Microsoft DB/KEX 到新的虚拟机</li>
+</ol>
+<h1 id="尾">尾</h1>
+<p>这个版本变化幅度相当大，即便里面有很多东西让用户等了好几年</p>
+<p>注意，该版本属于 Beta 测试版，可能存在严重的 BUG，非专业用户不要随便升级，安安心心用稳定版吧，还有一点就是中文还不完全，英语不好的也不太推荐升级</p>
+<p>顺便盲猜一波，估计未来很多图标都会重绘</p>
+<p>下载链接：<a href="https://download.virtualbox.org/virtualbox/7.1.0_BETA1">https://download.virtualbox.org/virtualbox/7.1.0_BETA1</a></p>
+<!--POST_BODY_END--></article><div class="post-license" id="post-license"><div class="license-notice"><span class="license-icons"><i class="fab fa-creative-commons"></i><i class="fab fa-creative-commons-by"></i></span><span class="license-text">本文章采用 CC BY 4.0 许可证。</span></div></div><div class="giscus" id="giscus-container" data-comment="giscus"></div><nav class="toc-panel" id="toc-panel" inert aria-label="文章目录"><div class="toc-panel-header">// 目录</div><div class="toc-list"></div></nav><button id="back-to-top" class="back-to-top hide" type="button" aria-label="" tabindex="0"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></main><div id="search-overlay" class="hide" role="dialog" aria-modal="true" aria-label="搜索"><div class="search-panel"><div class="search-input-wrap"><span class="search-prompt" aria-hidden="true">></span><input type="text" id="search-input" class="search-input" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="search-results" aria-activedescendant="" placeholder="搜索文章..."><span class="search-hint">ESC</span></div><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div><div class="search-empty" id="search-empty" role="status">输入关键词开始搜索</div></div></div><footer><div class="hitokoto" id="hitokoto"></div><div id="footer-content"><p><a href='https://icp.gov.moe/?keyword=20224191'>萌 ICP 备 20224191 号</a></p><p>Copyright © Damon Lu 2020-2026</p><p>EOF</p></div><div class="dividing"></div></footer><div id="chat-root"></div></body></html>

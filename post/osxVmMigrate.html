@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title id="site-title">macOS 虚拟机跨软件迁移指南</title><meta name="description" content="序 前情提要 如果不符合以下这几点要求，那么本文可能不适合你！ - 你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变 - 你必须对计算机有基本认识 - 你的主机系统是 macOS - 你有更换虚拟化软件的实际需求 - 你所使" id="site-desc"><meta name="keywords" content="blog,个人博客,技术,软件,编程"><link rel="icon" type="image/png" href="/img/favicon.png" id="site-favicon"><link rel="alternate" type="application/atom+xml" title="What_Damon 的窝" href="/atom.xml"><link rel="preconnect" href="https://v1.hitokoto.cn"><link rel="dns-prefetch" href="https://v1.hitokoto.cn"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://damon233.js.org/post/osxVmMigrate"><meta property="og:title" content="macOS 虚拟机跨软件迁移指南"><meta property="og:description" content="序 前情提要 如果不符合以下这几点要求，那么本文可能不适合你！ - 你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变 - 你必须对计算机有基本认识 - 你的主机系统是 macOS - 你有更换虚拟化软件的实际需求 - 你所使"><meta property="og:image" content="https://damon233.js.org/img/osxVmMigrate.png"><meta property="article:published_time" content="2026-07-05"><meta property="article:tag" content="macOS"><meta property="article:tag" content="VirtualMachine"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="macOS 虚拟机跨软件迁移指南"><meta name="twitter:description" content="序 前情提要 如果不符合以下这几点要求，那么本文可能不适合你！ - 你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变 - 你必须对计算机有基本认识 - 你的主机系统是 macOS - 你有更换虚拟化软件的实际需求 - 你所使"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://damon233.js.org/#person","name":"What_Damon","url":"https://damon233.js.org/","jobTitle":"Developer","sameAs":["https://github.com/WhatDamon"]},{"@type":"WebSite","@id":"https://damon233.js.org/#website","url":"https://damon233.js.org/","name":"What_Damon 的窝","description":"What_Damon 的个人网站，塞满了杂七杂八的东西","inLanguage":"zh-CN","publisher":{"@id":"https://damon233.js.org/#person"}},{"@type":"BlogPosting","@id":"https://damon233.js.org/post/osxVmMigrate#article","headline":"macOS 虚拟机跨软件迁移指南","description":"序 前情提要 如果不符合以下这几点要求，那么本文可能不适合你！ - 你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变 - 你必须对计算机有基本认识 - 你的主机系统是 macOS - 你有更换虚拟化软件的实际需求 - 你所使","datePublished":"2026-07-05","dateModified":"2026-07-05","author":{"@id":"https://damon233.js.org/#person"},"publisher":{"@id":"https://damon233.js.org/#person"},"image":"https://damon233.js.org/img/osxVmMigrate.png","mainEntityOfPage":"https://damon233.js.org/post/osxVmMigrate","keywords":"macOS,VirtualMachine","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","@id":"https://damon233.js.org/post/osxVmMigrate#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://damon233.js.org/"},{"@type":"ListItem","position":2,"name":"macOS 虚拟机跨软件迁移指南","item":"https://damon233.js.org/post/osxVmMigrate"}]}]}</script><link rel="canonical" href="https://damon233.js.org/post/osxVmMigrate"><script>
+			(function () {
+				var q = location.search.substring(1);
+				if (!q.startsWith("/")) return;
+				var ampIndex = q.indexOf("&");
+				if (ampIndex !== -1) q = q.substring(0, ampIndex);
+				var path;
+				try { path = "/" + decodeURIComponent(q).replace(/^\/+/, ""); } catch { return; }
+				path = path.replace(/\/{2,}/g, "/");
+				if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+					path = path.slice(0, -1);
+				}
+				var KNOWN = ["/","/404","/about","/downloads","/links","/museum","/post/AppTJ-1","/post/NewMediaPlayerInstall_W11S","/post/NewNotepadInstall_W11S","/post/UpToWin11WithStopCode-WDF-VIOLATION","/post/alpineArm64UTM","/post/bxmbandizipshi2apptj-1","/post/chinaDevCommunityProblems","/post/cleanerapptj-1","/post/eplNotAll","/post/everythingChangeAtVBox710Beta1","/post/experienceAtWKUHACK26","/post/lanzou-share-error","/post/osxVmMigrate","/post/someArticlesTakenDownNotice","/post/useLiquidGlassIcon","/post/welcome","/post/whyPiAgent","/post/yxhscqbdtool","/rss","/tag/AI","/tag/Agent","/tag/Develop","/tag/EPL","/tag/Experiences","/tag/Hackathon","/tag/Life","/tag/Linux","/tag/Other","/tag/Recommendation","/tag/Software","/tag/ThisBlog","/tag/Thoughts","/tag/VirtualMachine","/tag/Windows","/tag/macOS","/timeline"];
+				var encoded = path.split("/").map(encodeURIComponent).join("/");
+				if (KNOWN.indexOf(encoded) !== -1) location.replace(encoded + location.hash);
+				else history.replaceState(null, "", location.pathname + location.hash);
+			})();
+		</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DkFkbo_w.js"></script><link rel="stylesheet" href="/_astro/Base.CTV6QFfq.css"></head><body><div id="browser-warning" hidden role="alert"></div><script>
+			(function () {
+				var hasESM =
+					"noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement.supports === "function" &&
+						HTMLScriptElement.supports("module"));
+				if (hasESM) return;
+				var isZh = navigator.language && navigator.language.startsWith("zh");
+				var el = document.getElementById("browser-warning");
+				if (!el) return;
+				el.hidden = false;
+				el.style.cssText =
+					"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
+				var d = el.appendChild(document.createElement("div"));
+				var h = d.appendChild(document.createElement("h2"));
+				h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
+				h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
+				var p = d.appendChild(document.createElement("p"));
+				p.style.cssText = "margin:0 0 1em;color:#999";
+				p.appendChild(
+					document.createTextNode(
+						isZh
+							? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
+							: "Your browser cannot display this site. Please use the latest version of:",
+					),
+				);
+				p.appendChild(document.createElement("br"));
+				p.appendChild(document.createElement("br"));
+				var b = p.appendChild(document.createElement("strong"));
+				b.textContent = isZh
+					? "Chrome、Edge、Firefox 或 Safari"
+					: "Chrome, Edge, Firefox, or Safari";
+			})();
+		</script><style>
+			/* Reserve space for dynamically injected content to prevent CLS */
+			#site-avatar {
+				display: block;
+				min-width: 72px;
+				min-height: 72px;
+			}
+			.topbar {
+				min-height: 48px;
+			}
+			#page-home header hgroup h1 {
+				min-height: 1.6em;
+			}
+			#site-tagline {
+				min-height: 1.6em;
+			}
+			#links {
+				min-height: 40px;
+			}
+			.card-cover,
+			.page-content img,
+			.post-content img,
+			.reader-cover {
+				height: auto;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+			/* Keep the reader title's existing layout with a semantic h1. */
+			.post-reader-title {
+				margin: 0;
+				font-weight: normal;
+				unicode-bidi: normal;
+			}
+		</style><canvas id="meteor-canvas" role="presentation"></canvas><nav id="topbar" class="topbar"><button class="hamburger" id="hamburger" aria-expanded="false" aria-label="菜单"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="topbar-nav" id="topbar-nav" role="tablist"><a class="topbar-item" href="/" role="tab" aria-selected="false"><i class="fa-solid fa-house"></i> 主页</a><a class="topbar-item" href="/about" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> 关于</a><a class="topbar-item" href="/links" role="tab" aria-selected="false"><i class="fa-solid fa-link"></i> 友链</a><a class="topbar-item" href="/timeline" role="tab" aria-selected="false"><i class="fa-solid fa-list"></i> 时间线</a><a class="topbar-item" href="/rss" role="tab" aria-selected="false"><i class="fa-solid fa-rss"></i> RSS</a></div><button class="topbar-search" id="topbar-search-btn" tabindex="0" aria-label="搜索文章"><i class="fa-solid fa-search" aria-hidden="true"></i></button></nav><main id="post-reader" aria-label="文章阅读器"><div class="post-reader-header" role="toolbar" aria-label="阅读工具栏"><button class="back-button" id="post-back" aria-label="返回主页"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回</button><h1 class="post-reader-title" id="reader-title">macOS 虚拟机跨软件迁移指南</h1><div class="reader-header-tags" id="reader-header-tags"><span class="reader-tag">macOS</span><span class="reader-tag">VirtualMachine</span></div><span class="post-reader-label">2026 / 7 / 5 ▶ ~6&#39;</span><button class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-label="切换目录"><i class="fa-solid fa-list" aria-hidden="true"></i></button><div class="reading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="阅读进度"><div class="reading-progress-bar" id="progress-bar"></div></div></div><div class="post-reader-meta"><picture><source type="image/webp" srcset="/img/osxVmMigrate-reader-640.webp 640w, /img/osxVmMigrate.webp 1280w" sizes="(max-width: 1000px) calc(100vw - 120px), 880px"><img class="reader-cover" src="/img/osxVmMigrate.png" alt="" width="1280" height="720" decoding="async"></picture></div><article class="post-content" tabindex="0"><!--POST_BODY_START--><h1 id="序">序</h1>
+<h2 id="前情提要">前情提要</h2>
+<p>如果<strong>不符合以下这几点要求</strong>，那么本文可能不适合你！</p>
+<ul>
+<li>你必须要有足够的耐心接受复杂的步骤，并且能够按照实际情况随机应变</li>
+<li>你必须对计算机有基本认识</li>
+<li>你的主机系统是 macOS</li>
+<li>你有更换虚拟化软件的实际需求</li>
+<li>你所使用的虚拟机软件为 UTM、VirtualBuddy、GhostVM、virtualOS 等其他底层使用苹果的 <code>Virtualization.framework</code> 的虚拟机</li>
+<li>客户机也是 macOS，并且确信虚拟机的确由 <code>Virtualization.framework</code> 驱动</li>
+<li>你的设备剩余存储空间很大</li>
+</ul>
+<blockquote>
+<p>一般来说 macOS 下虚拟 macOS，特别是 Apple Silicon，大部分都在用 <code>Virtualization.framework</code>，极少部分可能会使用更底层的 <code>Hypervisor.framework</code></p>
+</blockquote>
+<p>如果全部符合，恭喜你这篇文章特别适合你！</p>
+<h2 id="基本">基本</h2>
+<p>再开始操作前，有这些东西你必须知道：</p>
+<ul>
+<li><code>AuxiliaryStorage</code>：引导链的 NVRAM 变量等数据，纯二进制文件</li>
+<li><code>HardwareModel</code>：硬件模型标识符，二进制 Plist</li>
+<li><code>MachineIdentifier</code>：虚拟硬件 UUID/MLB 或类似机器特定标识符，二进制 Plist</li>
+</ul>
+<p>没有它们，即便有硬盘文件，你的虚拟机也无法完成迁移工作，虚拟机无法完成引导启动！所以这三者必须准备好，单一一个硬盘完全不够！</p>
+<h1 id="操作指南">操作指南</h1>
+<h2 id="文件结构">文件结构</h2>
+<p>一般情况下，大部分虚拟机的目录结构都是 Flat 的，即所有核心文件（排除配置等文件）存放在同一目录就像这样：</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/</span></span>
+<span class="line"><span>├── AuxiliaryStorage</span></span>
+<span class="line"><span>├── Disk.img</span></span>
+<span class="line"><span>├── HardwareModel</span></span>
+<span class="line"><span>└── MachineIdentifier</span></span></code></pre>
+<p>像 GhostVM 有点区别也只不过是这样</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/</span></span>
+<span class="line"><span>├── AuxiliaryStorage.bin</span></span>
+<span class="line"><span>├── disk.img</span></span>
+<span class="line"><span>├── HardwareModel.bin</span></span>
+<span class="line"><span>└── MachineIdentifier.bin</span></span></code></pre>
+<p>但 UTM 比较特殊，算上配置文件 <code>config.plist</code> 目录结构长这样</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/</span></span>
+<span class="line"><span>├── Data/</span></span>
+<span class="line"><span>│   ├── AuxiliaryStorage</span></span>
+<span class="line"><span>│   └── [UUID].img</span></span>
+<span class="line"><span>└── config.plist</span></span></code></pre>
+<p>你可能会想 <code>HardwareModel</code> 和 <code>MachineIdentifier</code> 这两个核心内容去那里了？其实是通过 Base64 藏在了 <code>config.plist</code>，因为这两个文件的大小都是以字节为单位的</p>
+<h2 id="进行迁移">进行迁移</h2>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg class="octicon octicon-report mr-2" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>在确保迁移成功前，请不要删除源文件，避免损失<br>
+<code>AuxiliaryStorage</code>、<code>HardwareModel</code>、<code>MachineIdentifer</code> 和硬盘文件是相互绑定的，为了成功迁移请不要随意替换</p>
+</div>
+<h3 id="UTM---VirtualBuddy">UTM -&gt; VirtualBuddy</h3>
+<p>如果你正计划从 UTM 迁移到 VirtualBuddy，那么恭喜你 VirtualBuddy 支持打开 <code>.utm</code> 格式的包来完成快速迁移。但请注意，UTM 下 CPU 核心数通常为 0，撰文时 VirtualBuddy 并不能按照预期处理，只会按部就班，所以导入后，请务必手动检查 CPU 核心数，不然无法启动！</p>
+<h3 id="多数情况">多数情况</h3>
+<p>一般情况下只要做到三个必备文件和硬盘文件按照迁移到的虚拟机的文件结构一一对应，最多重命名以下，重新做好配置就完工了，在 99% 的情况下，这是奏效的</p>
+<p>有些虚拟机不支持创建空配置，所以你可能需要准备一个 macOS 的 IPSW 恢复镜像完成一次安装后再去替换，请注意这会消耗非常多的空间（macOS 的 IPSW 大小在 macOS 12 已经有 10GB+ 了，macOS 27 更是突破的 20GB 大关）。建议选择低版本，例如 macOS 12，恢复镜像小，并且一般可以直接部署不用装 Device Support，随用随删</p>
+<h3 id="其他---UTM">其他 -&gt; UTM</h3>
+<p>正如上面所言，UTM 部分内容存储方式与其他虚拟机有区别，所有步子也要稍微绕一点</p>
+<p>你需要明确 <code>HardwareModel</code> 和 <code>MachineIdentifier</code> 的路径，然后分别在终端中输入：</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFFFFF;font-weight:bold">base64</span><span style="color:#999999"> -i</span><span style="color:#B0B0B0"> /path/to/HardwareModel</span></span>
+<span class="line"><span style="color:#FFFFFF;font-weight:bold">base64</span><span style="color:#999999"> -i</span><span style="color:#B0B0B0"> /path/to/MachineIdentifer</span></span></code></pre>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg class="octicon octicon-info mr-2" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>请将 <code>/path/to/HardwareModel</code> 和 <code>/path/to/MachineIdentifer</code> 替换成对应文件的所在路径！并不要无脑复制粘贴</p>
+</div>
+<p>随后你会得到两个 Base64 字符串，一长一短，留存备用</p>
+<p>打开一个 UTM 虚拟机的配置文件 <code>config.plist</code>，定位到 <code>MacPlatform</code> 这个 Key：</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;key&gt;</span><span style="color:#FFFFFF">MacPlatform</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;dict&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;key&gt;</span><span style="color:#FFFFFF">AuxiliaryStoragePath</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;string&gt;</span><span style="color:#FFFFFF">AuxiliaryStorage</span><span style="color:#CCCCCC;font-weight:bold">&lt;/string&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;key&gt;</span><span style="color:#FFFFFF">HardwareModel</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;data&gt;</span></span>
+<span class="line"><span style="color:#FFFFFF">	    XXXXXXXXXXXXX</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;/data&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;key&gt;</span><span style="color:#FFFFFF">MachineIdentifier</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;data&gt;</span></span>
+<span class="line"><span style="color:#FFFFFF">	    XXXXXXXXXXXXX</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;/data&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;/dict&gt;</span></span></code></pre>
+<p>按照 <code>HardwareModel</code> 和 <code>MachineIdentifer</code> 这两个 Key 分别填入你留存的 Base64 内容，请注意，务必一一对应，长的是 <code>HardwareModel</code>，短的是 <code>MachineIdentifer</code></p>
+<p>随后将 <code>AuxiliaryStorage</code> 无任何后缀地放在 <code>Data</code> 目录下</p>
+<p>然后再定位到 <code>Drive</code> 这个 Key：</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;key&gt;</span><span style="color:#FFFFFF">Drive</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;array&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;dict&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;key&gt;</span><span style="color:#FFFFFF">Identifier</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;string&gt;</span><span style="color:#FFFFFF">[UUID]</span><span style="color:#CCCCCC;font-weight:bold">&lt;/string&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;key&gt;</span><span style="color:#FFFFFF">ImageName</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;string&gt;</span><span style="color:#FFFFFF">Disk.img</span><span style="color:#CCCCCC;font-weight:bold">&lt;/string&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;key&gt;</span><span style="color:#FFFFFF">Nvme</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;false/&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;key&gt;</span><span style="color:#FFFFFF">ReadOnly</span><span style="color:#CCCCCC;font-weight:bold">&lt;/key&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">		&lt;false/&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">	&lt;/dict&gt;</span></span>
+<span class="line"><span style="color:#CCCCCC;font-weight:bold">&lt;/array&gt;</span></span></code></pre>
+<p>生成一个 UUID 替换上面的“[UUID]”或使用你的 <code>config.plist</code> 中已有的 UUID，将硬盘 <code>Disk.img</code> 存到 <code>Data</code> 目录下</p>
+<p>随后你再使用 UTM 完成一些基础操作配置，测试启动虚拟机，如果显示了白苹果则迁移成功，黑屏则失败</p>
+<h3 id="UTM---其他">UTM -&gt; 其他</h3>
+<p>反向操作相对更简单，按照上一部分的提示从 <code>config.plist</code> 提取出 <code>HardwareModel</code>、<code>MachineIdentifer</code> 的 Base64 内容，分别执行：</p>
+<pre class="astro-code wdblog-terminal" style="background-color:#00000000;color:#ffffff; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFFFFF;font-weight:bold">echo</span><span style="color:#B0B0B0"> '[HardwareModel 的 Base64]'</span><span style="color:#CCCCCC;font-weight:bold"> |</span><span style="color:#FFFFFF;font-weight:bold"> base64</span><span style="color:#999999"> -D</span><span style="color:#CCCCCC;font-weight:bold"> &gt;</span><span style="color:#B0B0B0"> HardwareModel</span></span>
+<span class="line"><span style="color:#FFFFFF;font-weight:bold">echo</span><span style="color:#B0B0B0"> '[MachineIdentifer 的 Base64]'</span><span style="color:#CCCCCC;font-weight:bold"> |</span><span style="color:#FFFFFF;font-weight:bold"> base64</span><span style="color:#999999"> -D</span><span style="color:#CCCCCC;font-weight:bold"> &gt;</span><span style="color:#B0B0B0"> MachineIdentifer</span></span></code></pre>
+<p>你会得到这两个文件，随后从 <code>Data</code> 目录中提取出 <code>AuxiliaryStorage</code> 和硬盘文件，然后按照<a href="#%E5%A4%9A%E6%95%B0%E6%83%85%E5%86%B5">多数情况部分</a>的方式、思路完成迁移即可！</p>
+<h3 id="Parallel-Desktop-呢">Parallel Desktop 呢？</h3>
+<p>PD 可能也在使用 <code>Virtualization.framework</code>，若是理论上这一套思路也行，但我已经卸载了 PD 虚拟机，按照我粗糙的回忆并不能拼接出完整的内容，我也不想重头再来，若可，欢迎在评论中提供指南！</p>
+<h1 id="末">末</h1>
+<p>其实文章看起来复杂，来来回回就这 4 个核心文件，拿稳了这 4 个文件，相互迁移就易如反掌</p>
+<p>但也额外说明一下，为了体验，我建议迁移后尽可能安装一下虚拟机软件的 Guest 工具来实现主机与虚拟机互通，方便文件传输等，如果有前虚拟机软件的 Guest 工具，也建议卸载。如果你创建这个虚拟机的目的就是高度隔离，别去安装 Guest 工具！</p>
+<h2 id="Linux">Linux？</h2>
+<p>我查阅了苹果的开发文档<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>，API 好像存在差异，模拟的硬件一个是虚拟的苹果设备一个是 VirtIO，相关文件也有所不同：</p>
+<ul>
+<li><code>Disk.img</code>：硬盘</li>
+<li><code>MachineIdentifier</code>：应该同 macOS</li>
+<li><code>NVRAM</code>：如其名，EFI 变量存储</li>
+</ul>
+<p>并且上文提到的虚拟化软件中除了 UTM 均不支持 Linux 客户机，PD 在 Linux 客户机可能使用到了更底层的 <code>Hypervisor.framework</code>，缺乏通用型，不过多赘述</p>
+<h2 id="其他">其他</h2>
+<p>使用 <code>Virtualization.framework</code> 驱动的 macOS 客户机，其硬盘文件一般情况下是可以被 macOS 正常挂载的。并且因为 APFS 的一些特性，这个硬盘文件看似很大实际占用的只有你使用的空间。还有直接复制无修改的前提下，APFS 只会存一份文件，但考虑到完成迁移后你会启动测试是否能够正常引导，期间一般不建议删旧文件，引导成功了文件出现差异，硬盘占用就会翻倍，因此剩余空间一定要大，外部存储也行</p>
+<section data-footnotes class="footnotes"><h2 class="sr-only" id="Footnotes">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p><a href="https://developer.apple.com/documentation/virtualization/running-gui-linux-in-a-virtual-machine-on-a-mac">Running GUI Linux in a virtual machine on a Mac | Apple Developer Documentation</a> <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>
+<!--POST_BODY_END--></article><div class="post-license" id="post-license"><div class="license-notice"><span class="license-icons"><i class="fab fa-creative-commons"></i><i class="fab fa-creative-commons-by"></i></span><span class="license-text">本文章采用 CC BY 4.0 许可证。</span></div></div><div class="giscus" id="giscus-container" data-comment="giscus"></div><nav class="toc-panel" id="toc-panel" inert aria-label="文章目录"><div class="toc-panel-header">// 目录</div><div class="toc-list"></div></nav><button id="back-to-top" class="back-to-top hide" type="button" aria-label="" tabindex="0"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></main><div id="search-overlay" class="hide" role="dialog" aria-modal="true" aria-label="搜索"><div class="search-panel"><div class="search-input-wrap"><span class="search-prompt" aria-hidden="true">></span><input type="text" id="search-input" class="search-input" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="search-results" aria-activedescendant="" placeholder="搜索文章..."><span class="search-hint">ESC</span></div><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div><div class="search-empty" id="search-empty" role="status">输入关键词开始搜索</div></div></div><footer><div class="hitokoto" id="hitokoto"></div><div id="footer-content"><p><a href='https://icp.gov.moe/?keyword=20224191'>萌 ICP 备 20224191 号</a></p><p>Copyright © Damon Lu 2020-2026</p><p>EOF</p></div><div class="dividing"></div></footer><div id="chat-root"></div></body></html>

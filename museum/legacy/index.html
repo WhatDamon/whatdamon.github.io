@@ -17,7 +17,7 @@
         </p>
 
         <marquee>
-          &middot; UNDER CONSTRUCTION &middot; 正在施工 &middot;
+          · UNDER CONSTRUCTION · 正在施工 ·
         </marquee>
 
         <div class="sunken-panel">
@@ -36,42 +36,10 @@
         </p>
       </div>
       <div class="statusbar">
-      <span id="legacy-modern-section"><a id="legacy-modern-link" href="/museum/">查看现代版</a> &middot; </span> &copy; 2026 Damon Lu &middot;
-      <a href="https://creativecommons.org/licenses/by/4.0/deed.zh"
-        >CC BY 4.0</a
-      >
+        <span id="legacy-modern-section"><a id="legacy-modern-link" href="/museum/">查看现代版</a> &middot; </span> © 2026 Damon Lu &middot;
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.zh">CC BY 4.0</a>
+      </div>
     </div>
     <script src="/museum/legacy/browser-detect.js"></script>
-    <script>
-(function () {
-  var info = getBrowserInfo();
-  if (!info) return;
-  var el = document.getElementById("browser-note");
-  if (!el) return;
-  el.appendChild(
-    document.createTextNode(
-      info.type === "quirks"
-        ? "你在使用" + info.name + (info.version ? " " + info.version : "") + "？看起来它更适合 Legacy Edition!"
-        : info.type === "quirks-cjk"
-          ? "Wow, " + info.name + (info.version ? " " + info.version : "") + "! However, it has poor support for CJK. For a better experience, switch to another mainstream browser!"
-          : "哇，你居然在使用" + info.name + (info.version ? " " + info.version : "") + "！欢迎来到 Legacy Edition！"
-    )
-  );
-  el.style.display = "block";
-})();
-    </script>
-    <script>
-(function () {
-  var hasESM =
-    "noModule" in document.createElement("script") ||
-    (typeof HTMLScriptElement !== "undefined" &&
-      typeof HTMLScriptElement.supports === "function" &&
-      HTMLScriptElement.supports("module"));
-    if (!hasESM) {
-    var el = document.getElementById("legacy-modern-section");
-    if (el) el.style.display = "none";
-  }
-})();
-    </script>
   </body>
 </html>

@@ -120,3 +120,27 @@ function getBrowserInfo() {
 
   return { name: name, version: ver, type: type };
 }
+
+// Keep this file compatible with browsers that cannot load JavaScript modules.
+function showBrowserNote(notes) {
+  var info = getBrowserInfo();
+  var note = document.getElementById("browser-note");
+  if (!info || !note) return;
+  var message = notes[info.type] || notes.standard;
+  var browser = info.name + (info.version ? " " + info.version : "");
+  note.appendChild(document.createTextNode(message[0] + browser + message[1]));
+  note.style.display = "block";
+}
+
+function hideUnavailableModernLink() {
+  var hasESM =
+    "noModule" in document.createElement("script") ||
+    (typeof HTMLScriptElement !== "undefined" &&
+      typeof HTMLScriptElement.supports === "function" &&
+      HTMLScriptElement.supports("module"));
+  var section = document.getElementById("legacy-modern-section");
+  if (!hasESM && section) section.style.display = "none";
+}
+
+showBrowserNote({"quirks":["\u4f60\u5728\u4f7f\u7528","\uff1f\u770b\u8d77\u6765\u5b83\u66f4\u9002\u5408 Legacy Edition!"],"quirks-cjk":["Wow, ","! However, it has poor support for CJK. For a better experience, switch to another mainstream browser!"],"standard":["\u54c7\uff0c\u4f60\u5c45\u7136\u5728\u4f7f\u7528","\uff01\u6b22\u8fce\u6765\u5230 Legacy Edition\uff01"]});
+hideUnavailableModernLink();

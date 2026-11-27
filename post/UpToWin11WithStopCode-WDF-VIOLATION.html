@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title id="site-title">升级到 Windows 11 后黑屏死机：WDF VIOLATION</title><meta name="description" content="Begin 2021 年 10 月 5 日，Windows 11 21H1 正式发布，很多人都进行了更新，我也一样doge 但是从不符合最低配置的设备更新，驱动上总会有那么点问题，我遇到了一个，错误代码为 WDF VIOLATION !/i" id="site-desc"><meta name="keywords" content="blog,个人博客,技术,软件,编程"><link rel="icon" type="image/png" href="/img/favicon.png" id="site-favicon"><link rel="alternate" type="application/atom+xml" title="What_Damon 的窝" href="/atom.xml"><link rel="preconnect" href="https://v1.hitokoto.cn"><link rel="dns-prefetch" href="https://v1.hitokoto.cn"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION"><meta property="og:title" content="升级到 Windows 11 后黑屏死机：WDF VIOLATION"><meta property="og:description" content="Begin 2021 年 10 月 5 日，Windows 11 21H1 正式发布，很多人都进行了更新，我也一样doge 但是从不符合最低配置的设备更新，驱动上总会有那么点问题，我遇到了一个，错误代码为 WDF VIOLATION !/i"><meta property="og:image" content="https://damon233.js.org/img/bsodwdfviolation.png"><meta property="article:published_time" content="2021-10-05"><meta property="article:tag" content="Windows"><meta property="article:tag" content="Experiences"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="升级到 Windows 11 后黑屏死机：WDF VIOLATION"><meta name="twitter:description" content="Begin 2021 年 10 月 5 日，Windows 11 21H1 正式发布，很多人都进行了更新，我也一样doge 但是从不符合最低配置的设备更新，驱动上总会有那么点问题，我遇到了一个，错误代码为 WDF VIOLATION !/i"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://damon233.js.org/#person","name":"What_Damon","url":"https://damon233.js.org/","jobTitle":"Developer","sameAs":["https://github.com/WhatDamon"]},{"@type":"WebSite","@id":"https://damon233.js.org/#website","url":"https://damon233.js.org/","name":"What_Damon 的窝","description":"What_Damon 的个人网站，塞满了杂七杂八的东西","inLanguage":"zh-CN","publisher":{"@id":"https://damon233.js.org/#person"}},{"@type":"BlogPosting","@id":"https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION#article","headline":"升级到 Windows 11 后黑屏死机：WDF VIOLATION","description":"Begin 2021 年 10 月 5 日，Windows 11 21H1 正式发布，很多人都进行了更新，我也一样doge 但是从不符合最低配置的设备更新，驱动上总会有那么点问题，我遇到了一个，错误代码为 WDF VIOLATION !/i","datePublished":"2021-10-05","dateModified":"2021-10-05","author":{"@id":"https://damon233.js.org/#person"},"publisher":{"@id":"https://damon233.js.org/#person"},"image":"https://damon233.js.org/img/bsodwdfviolation.png","mainEntityOfPage":"https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION","keywords":"Windows,Experiences","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","@id":"https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://damon233.js.org/"},{"@type":"ListItem","position":2,"name":"升级到 Windows 11 后黑屏死机：WDF VIOLATION","item":"https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION"}]}]}</script><link rel="canonical" href="https://damon233.js.org/post/UpToWin11WithStopCode-WDF-VIOLATION"><script>
+			(function () {
+				var q = location.search.substring(1);
+				if (!q.startsWith("/")) return;
+				var ampIndex = q.indexOf("&");
+				if (ampIndex !== -1) q = q.substring(0, ampIndex);
+				var path;
+				try { path = "/" + decodeURIComponent(q).replace(/^\/+/, ""); } catch { return; }
+				path = path.replace(/\/{2,}/g, "/");
+				if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+					path = path.slice(0, -1);
+				}
+				var KNOWN = ["/","/404","/about","/downloads","/links","/museum","/post/AppTJ-1","/post/NewMediaPlayerInstall_W11S","/post/NewNotepadInstall_W11S","/post/UpToWin11WithStopCode-WDF-VIOLATION","/post/alpineArm64UTM","/post/bxmbandizipshi2apptj-1","/post/chinaDevCommunityProblems","/post/cleanerapptj-1","/post/eplNotAll","/post/everythingChangeAtVBox710Beta1","/post/experienceAtWKUHACK26","/post/lanzou-share-error","/post/osxVmMigrate","/post/someArticlesTakenDownNotice","/post/useLiquidGlassIcon","/post/welcome","/post/whyPiAgent","/post/yxhscqbdtool","/rss","/tag/AI","/tag/Agent","/tag/Develop","/tag/EPL","/tag/Experiences","/tag/Hackathon","/tag/Life","/tag/Linux","/tag/Other","/tag/Recommendation","/tag/Software","/tag/ThisBlog","/tag/Thoughts","/tag/VirtualMachine","/tag/Windows","/tag/macOS","/timeline"];
+				var encoded = path.split("/").map(encodeURIComponent).join("/");
+				if (KNOWN.indexOf(encoded) !== -1) location.replace(encoded + location.hash);
+				else history.replaceState(null, "", location.pathname + location.hash);
+			})();
+		</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DkFkbo_w.js"></script><link rel="stylesheet" href="/_astro/Base.CTV6QFfq.css"></head><body><div id="browser-warning" hidden role="alert"></div><script>
+			(function () {
+				var hasESM =
+					"noModule" in document.createElement("script") ||
+					(typeof HTMLScriptElement.supports === "function" &&
+						HTMLScriptElement.supports("module"));
+				if (hasESM) return;
+				var isZh = navigator.language && navigator.language.startsWith("zh");
+				var el = document.getElementById("browser-warning");
+				if (!el) return;
+				el.hidden = false;
+				el.style.cssText =
+					"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:14px/1.6 sans-serif;padding:2rem;text-align:center";
+				var d = el.appendChild(document.createElement("div"));
+				var h = d.appendChild(document.createElement("h2"));
+				h.style.cssText = "margin:0 0 .5em;font-size:1.4em";
+				h.textContent = isZh ? "这个浏览器太旧了" : "This browser is too old";
+				var p = d.appendChild(document.createElement("p"));
+				p.style.cssText = "margin:0 0 1em;color:#999";
+				p.appendChild(
+					document.createTextNode(
+						isZh
+							? "当前浏览器无法正常显示本站内容，请用以下浏览器的最新版本访问："
+							: "Your browser cannot display this site. Please use the latest version of:",
+					),
+				);
+				p.appendChild(document.createElement("br"));
+				p.appendChild(document.createElement("br"));
+				var b = p.appendChild(document.createElement("strong"));
+				b.textContent = isZh
+					? "Chrome、Edge、Firefox 或 Safari"
+					: "Chrome, Edge, Firefox, or Safari";
+			})();
+		</script><style>
+			/* Reserve space for dynamically injected content to prevent CLS */
+			#site-avatar {
+				display: block;
+				min-width: 72px;
+				min-height: 72px;
+			}
+			.topbar {
+				min-height: 48px;
+			}
+			#page-home header hgroup h1 {
+				min-height: 1.6em;
+			}
+			#site-tagline {
+				min-height: 1.6em;
+			}
+			#links {
+				min-height: 40px;
+			}
+			.card-cover,
+			.page-content img,
+			.post-content img,
+			.reader-cover {
+				height: auto;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+			/* Keep the reader title's existing layout with a semantic h1. */
+			.post-reader-title {
+				margin: 0;
+				font-weight: normal;
+				unicode-bidi: normal;
+			}
+		</style><canvas id="meteor-canvas" role="presentation"></canvas><nav id="topbar" class="topbar"><button class="hamburger" id="hamburger" aria-expanded="false" aria-label="菜单"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="topbar-nav" id="topbar-nav" role="tablist"><a class="topbar-item" href="/" role="tab" aria-selected="false"><i class="fa-solid fa-house"></i> 主页</a><a class="topbar-item" href="/about" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> 关于</a><a class="topbar-item" href="/links" role="tab" aria-selected="false"><i class="fa-solid fa-link"></i> 友链</a><a class="topbar-item" href="/timeline" role="tab" aria-selected="false"><i class="fa-solid fa-list"></i> 时间线</a><a class="topbar-item" href="/rss" role="tab" aria-selected="false"><i class="fa-solid fa-rss"></i> RSS</a></div><button class="topbar-search" id="topbar-search-btn" tabindex="0" aria-label="搜索文章"><i class="fa-solid fa-search" aria-hidden="true"></i></button></nav><main id="post-reader" aria-label="文章阅读器"><div class="post-reader-header" role="toolbar" aria-label="阅读工具栏"><button class="back-button" id="post-back" aria-label="返回主页"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回</button><h1 class="post-reader-title" id="reader-title">升级到 Windows 11 后黑屏死机：WDF VIOLATION</h1><div class="reader-header-tags" id="reader-header-tags"><span class="reader-tag">Windows</span><span class="reader-tag">Experiences</span></div><span class="post-reader-label">2021 / 10 / 5 ▶ ~2&#39;</span><button class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-label="切换目录"><i class="fa-solid fa-list" aria-hidden="true"></i></button><div class="reading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="阅读进度"><div class="reading-progress-bar" id="progress-bar"></div></div></div><div class="post-reader-meta"><picture><source type="image/webp" srcset="/img/bsodwdfviolation-reader-640.webp 640w, /img/bsodwdfviolation.webp 800w" sizes="(max-width: 1000px) calc(100vw - 120px), 880px"><img class="reader-cover" src="/img/bsodwdfviolation.png" alt="" width="800" height="600" decoding="async"></picture></div><article class="post-content" tabindex="0"><!--POST_BODY_START--><h1 id="Begin">Begin</h1>
+<p>2021 年 10 月 5 日，Windows 11 21H1 正式发布，很多人都进行了更新，我也一样[doge]</p>
+<p>但是从不符合最低配置的设备更新，驱动上总会有那么点问题，我遇到了一个，错误代码为 <strong>WDF VIOLATION</strong></p>
+<p><picture><img src="/img/bsod-wdf.webp" alt="" data-fallback="/img/bsod-wdf.jpg" loading="lazy" width="684" height="912"></picture></p>
+<p>死机后我进入了安全模式查了 Dump，发现问题所在，网上对于这个问题的解决方法大多时惠普的，不够完整，这次我带来了两个，当然为了方便，惠普也会提到</p>
+<h1 id="BODY">BODY</h1>
+<h2 id="老款-Mac-电脑">老款 Mac 电脑</h2>
+<p>我就是用老款 Mac 的，这件事情整了我半天，现在告诉你哪里有问题</p>
+<p>先看看报告</p>
+<p><picture><img src="/img/BSV-wdf.webp" alt="" data-fallback="/img/BSV-wdf.png" loading="lazy" width="994" height="681"></picture></p>
+<p>会发现主要问题出在一个叫 <code>MacHALDriver.sys</code> 的驱动文件，还有 <code>ntoskrnl.exe</code> 和 <code>Wdf01000.sys</code> 都不是最重要的</p>
+<p>先说一下，<code>MacHALDriver.sys</code> 是 <code>Bootcamp</code>（启动助理）安装时释放的驱动程序，这是硬件抽象层驱动，但是删除它似乎并不影响设备使用</p>
+<p>好，开始教你如何解决</p>
+<ol>
+<li>关机</li>
+<li>启动，出现 Windows 标志(也有可能是自定义的图标)时，<strong>马上关闭电源</strong></li>
+<li>再次启动，出现 Windows 标志(也有可能是自定义的图标)时，<strong>马上关闭电源</strong></li>
+<li>继续启动，启动 Windows RE(如果你<strong>启用了 BitLocker</strong>，需要输入<strong>加密密钥</strong>)</li>
+<li><strong>不要点击重新启动</strong>，点击另外一个选项进入“选择一个选项”，然后依次点击“疑难解答”&gt;“高级选项”&gt;“命令提示符”</li>
+<li>输入 <code>C:</code>，回车</li>
+<li>输入 <code>cd c:\windows\system32\drivers</code>，回车</li>
+<li>输入 <code>ren MacHALDriver.sys MacHALDriver.sys.bak</code>，回车</li>
+<li>输入 <code>exit</code>，回车</li>
+</ol>
+<p>电脑重启后，问题应该修复了</p>
+<h2 id="惠普">惠普</h2>
+<p>我没有惠普电脑，但按照网上教程，大概是这样</p>
+<ol>
+<li>关机</li>
+<li>启动，出现 Windows 标志(部分设备是 OEM 厂商标识)时，<strong>马上关闭电源</strong></li>
+<li>再次启动，出现 Windows 标志(部分设备是 OEM 厂商标识)时，<strong>马上关闭电源</strong></li>
+<li>继续启动，启动 Windows RE(如果你<strong>启用了 BitLocker</strong>，需要输入<strong>加密密钥</strong>)</li>
+<li><strong>不要点击重新启动</strong>，点击另外一个选项进入“选择一个选项”，然后依次点击“疑难解答”&gt;“高级选项”&gt;“命令提示符”</li>
+<li>输入 <code>C:</code>，回车</li>
+<li>输入 <code>cd c:\windows\system32\drivers</code>，回车</li>
+<li>输入 <code>ren HpqKbFiltr.sys HpqKbFiltr.sys.bak</code>，回车</li>
+<li>输入 <code>exit</code>，回车</li>
+</ol>
+<h1 id="End">End</h1>
+<p>你这么一看，两者解决方法是不是很像</p>
+<p>其实就是把不支持的驱动给硬核禁用掉（改驱动名），当然不要再主系统尝试，权限不够的！</p>
+<p>以上操作也可以再 Windows PE 中进行，其实就是改改名嘛，安全模式应该不行，有文件保护机制</p>
+<hr>
+<p><strong>相关链接：</strong></p>
+<p><a href="https://support.microsoft.com/zh-cn/sbs/windows/%E8%A7%A3%E5%86%B3%E8%93%9D%E5%B1%8F%E9%94%99%E8%AF%AF-5c62726c-6489-52da-a372-3f73142c14ad?ui=zh-CN&amp;rs=zh-CN&amp;ad=CN">蓝屏错误疑难解答 (microsoft.com)</a></p>
+<p><a href="https://jingyan.baidu.com/article/fd8044fa0bf3085030137a79.html">WDF VIOLATION 你的电脑遇到问题，需要重新启动-百度经验 (baidu.com)</a></p>
+<!--POST_BODY_END--></article><div class="post-license" id="post-license"><div class="license-notice"><span class="license-icons"><i class="fab fa-creative-commons"></i><i class="fab fa-creative-commons-by"></i></span><span class="license-text">本文章采用 CC BY 4.0 许可证。</span></div></div><div class="giscus" id="giscus-container" data-comment="giscus"></div><nav class="toc-panel" id="toc-panel" inert aria-label="文章目录"><div class="toc-panel-header">// 目录</div><div class="toc-list"></div></nav><button id="back-to-top" class="back-to-top hide" type="button" aria-label="" tabindex="0"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></main><div id="search-overlay" class="hide" role="dialog" aria-modal="true" aria-label="搜索"><div class="search-panel"><div class="search-input-wrap"><span class="search-prompt" aria-hidden="true">></span><input type="text" id="search-input" class="search-input" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="search-results" aria-activedescendant="" placeholder="搜索文章..."><span class="search-hint">ESC</span></div><div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div><div class="search-empty" id="search-empty" role="status">输入关键词开始搜索</div></div></div><footer><div class="hitokoto" id="hitokoto"></div><div id="footer-content"><p><a href='https://icp.gov.moe/?keyword=20224191'>萌 ICP 备 20224191 号</a></p><p>Copyright © Damon Lu 2020-2026</p><p>EOF</p></div><div class="dividing"></div></footer><div id="chat-root"></div></body></html>

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://damon233.js.org</id>
     <title>What_Damon 的窝</title>
-    <updated>2026-09-13T17:53:13.381Z</updated>
+    <updated>2026-09-12T05:49:19.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>What_Damon</name>
@@ -230,6 +230,7 @@
 <p><del>虽然说这个课程也只有 Pass 和 Fail，忘记一次作业应该问题不大</del></p>
 <p>但是！为了参加聚餐，逃了一节计算机课，以前这节课没有查过签到，课也很水，但这一次查了签到，而我没有及时与朋友联系帮忙代签（虽然论心，我也不是很想这么干）</p>
 <p><del>虽然说考勤分受影响，也消耗了一次不在场机会，但是按照我的计算机基础后面应该可以救回。并且再怎么说听教授用它令人窒息的英语口音水课（或者说展示&quot;魔法&quot;）依旧不如好好交换一下想法</del></p>
+<p>还有这个想让我创业的想法，也因为事情发展有点歪，并且个人在这个项目的热情也在不断消耗，最后还是停下了...</p>
 <h3>其他组</h3>
 <p>这次活动有不少同样拥有天才创意的人，很值得唠一唠：</p>
 <ul>
@@ -266,7 +267,7 @@ WKU HACK S2，正式开始筹备。</p>
 <p><img src="/img/wkuHackMemorial.jpg" alt="来自社长的再念"></p>
 <blockquote>
 <p>另外一说，得益于社长的超绝忽悠力，在这场活动后，我对 AI 社和他的 Open-StarBridge 相当有兴趣！
-还有说，这次黑客松未来还会成文 OSB 的宣传资料，也是这个组织的第一次实践经验</p>
+还有说，这次黑客松未来还会成文 OSB 的宣传资料（说难听一点就是装逼用），也是这个组织的第一次实践经验</p>
 </blockquote>
 ]]></content>
         <published>2026-09-12T05:49:19.000Z</published>
@@ -869,7 +870,7 @@ echo &#39;[MachineIdentifer 的 Base64]&#39; | base64 -D &gt; MachineIdentifer
 <p>2026 年初，一个名叫 Pi 智能体在开发者社区大受欢迎，在 OpenRouter 榜单中排名居高不下。它的作者 Mario Zechner（他也是知名游戏引擎 libGDX 的开发者）因&quot;讨厌所有现有的 Coding Agent&quot;，自己写了一个。结果它不仅大受开发者社区的欢迎，在 GitHub 夺得数万颗 Star，并且还成为了 OpenClaw 这个驰名项目的核心</p>
 <blockquote>
 <p>There are many agent harnesses, but this one is yours. Pi is a minimal agent harness. Adapt Pi to your workflows, not the other way around.
-智能体框架种类繁多，但这款专为你而设。Pi 是一款极简主义的代理框架。你可以根据你的的工作流来调整 Pi，而不是让工作流去适应它。
+智能体框架种类繁多，但这款专为你而设。Pi 是一款极简主义的智能体框架。你可以根据你的的工作流来调整 Pi，而不是让工作流去适应它。
 -- 来自 <a href="https://pi.dev/">Pi 官网</a></p>
 </blockquote>
 <p>Pi 是一个极简的 AI 智能体工具。不像 Claude Code 替你做事，Pi 将很大一部分控制权交给了用户，这与其他 AI Agent 相比很不一样。它深受 Unix 哲学影响，让 Pi 就像 Unix 命令行工具——它不试图变得智能，它只默默地做你说的事。</p>
@@ -1049,7 +1050,7 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
 <li><strong>订阅了 Claude Pro 并计划使用它的用户</strong>：可能是 A➗ 神力，你能够用，但要额外计费，而不是算在 Pro 计划内，考虑到国外 AI 模型价格可能会爆预算[^4]</li>
 </ol>
 <h1>总结</h1>
-<p>我的智能体工具使用路径大致为：OpenCode -&gt; Claude Code -&gt; Reasonix -&gt; Pi，如果 Pi 没啥变故，并且没啥更优秀的选项，Pi 大概率将成为我的主力智能体工具，故向各位推荐 Pi</p>
+<p>我的智能体工具使用路径大致为：OpenCode -&gt; Claude Code -&gt; Reasonix -&gt; Pi，如果 Pi 没啥变故，并且没啥更优秀的选项，Pi 大概率将成为我的主力智能体工具（现在主力变成了 Codex，因为它的 Computer Use、Browser Use 能力用起来太舒服了，Pi 还在用，但是相对更加边缘了），故向各位推荐 Pi</p>
 <p>但是，无论你使用的是什么 AI 智能体工具，请永远不要忘记你是一个有主观能动性的人类（假设这篇文章不被机器人阅读），使用这些 AI 工具一定要有分寸：AI 不是万能的，它也有可能犯错，而你是一切的掌舵人</p>
 <blockquote>
 <p>In a world hurtling towards AI, we believe humans are the best agents. AI is possibly the most powerful tool humanity has ever seen, but we wield the hammer, the hammer does not wield us.
@@ -1086,15 +1087,15 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
     C -- 否 --&gt; n3
     n5 -- 否 --&gt; n3
 </code></pre>
-<p>可以看到，要实现液态玻璃图标，关键在于 <code>Assets.car</code> 文件，<code>.icns</code> 图标与 <code>Assets.car</code> 中的图标互不冲突</p>
+<p>实际逻辑比这更加复杂，但大体上可以看到，要实现液态玻璃图标，关键在于 <code>Assets.car</code> 文件，<code>.icns</code> 图标与 <code>Assets.car</code> 中的液态玻璃图标互不冲突</p>
 <h1>开始</h1>
 <h2>准备</h2>
 <ul>
 <li><strong>耐心</strong>（毕竟各种奇奇怪怪的情况总会意外阻止你前进，被迫重新开始）</li>
 <li><strong>白苹果 Mac 或驱动完全的黑苹果</strong>（Windows、Linux 下的虚拟机会可能卡顿，并且还有概率会引发 Kernel Panic 导致重头再来，如果你有图标工程文件但无 macOS，建议直接看<a href="#%E9%99%84%E5%8A%A0">“附加”</a>部分在 GitHub Action 下用<code>macos-latest</code>镜像跑编译指令）</li>
-<li><strong>macOS 15 及更新版本</strong>（以 Xcode 26 最低系统要求为准）</li>
+<li><strong>macOS 15 及更新版本</strong>（以 Xcode 26 最低系统要求为准，推荐 macOS 26 及更高版本）</li>
 <li><strong>Xcode 26 及更新版本</strong> + <strong>macOS 26 SDK 及更新 SDK</strong></li>
-<li><strong>Icon Composer</strong>（WWDC 2025 版本，用于制作液态玻璃图标，如果愿意也可以手搓不用它，这里不进行讲解）</li>
+<li><strong>Icon Composer</strong>（WWDC 2025 版本或更新的版本，现阶段它应该内置于 Xcode 了，用于制作液态玻璃图标，如果愿意也可以手搓不用它，这里不进行讲解）</li>
 </ul>
 <h2>须知</h2>
 <ol>
@@ -1168,6 +1169,7 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
 <h2>这个 Assets.car 里面有什么？</h2>
 <p>看图：</p>
 <p><img src="/img/inside_assetsCar.png" alt="Assets.car 内的资源，使用 Asset Catalog Tinkerer 工具"></p>
+<p>顺便一说，macOS 还会对部分采用旧图标方案的图表添加上相对较为粗糙的液态玻璃特效</p>
 ]]></content>
         <published>2025-10-18T16:21:00.000Z</published>
     </entry>
@@ -1427,7 +1429,7 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
 <p><img src="/img/ntpdown.png" alt=""></p>
 <p>（如果要用 <strong>CategoryID</strong>，请输入 <code>0cfabdcb-e35f-4ee5-8ca1-76660ea27185</code>）</p>
 <p>1.4找到 <code>Microsoft.WindowsNotepad_11.2110.64.0_neutral_~_8wekyb3d8bbwe.msixbundle</code></p>
-<p>（千万不要用 <code>Microsoft.WindowsNotepad_10.2103.12.0_neutral_~_8wekyb3d8bbwe.msixbundle</code>，除非你要恢复，偷懒用：11.2110.64.0 版本安装包：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/e71b4770-93c5-400e-9b1e-31e39ab67dec?P1=1639231406&P2=404&P3=2&P4=B%2fkCTDZKHVyCwazM8cgWpUHs%2bIUjel%2buNJ1EY3nOTww7Hq0C6wqLM6z4CH7GGfG6mYkxjDvcO0wPak44oAJK2g%3d%3d">下载</a>，要旧版的，10.2103.12.0 版本：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/2036b52d-f4fa-452c-867d-77a1dbb68b3c?P1=1639231305&P2=404&P3=2&P4=gksmOzl2IQaNSzhVkbSi5jUeBtDn8SmtGFGdpBEUYlIMXTTLIHuxyztLULszthDcAJ7uaXpyGyqAVUHjPpUyJg%3d%3d">下载</a>）</p>
+<p>（千万不要用 <code>Microsoft.WindowsNotepad_10.2103.12.0_neutral_~_8wekyb3d8bbwe.msixbundle</code>，除非你要恢复，偷懒用：11.2110.64.0 版本安装包：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/e71b4770-93c5-400e-9b1e-31e39ab67dec?P1=1639231406&amp;P2=404&amp;P3=2&amp;P4=B%2fkCTDZKHVyCwazM8cgWpUHs%2bIUjel%2buNJ1EY3nOTww7Hq0C6wqLM6z4CH7GGfG6mYkxjDvcO0wPak44oAJK2g%3d%3d">下载</a>，要旧版的，10.2103.12.0 版本：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/2036b52d-f4fa-452c-867d-77a1dbb68b3c?P1=1639231305&amp;P2=404&amp;P3=2&amp;P4=gksmOzl2IQaNSzhVkbSi5jUeBtDn8SmtGFGdpBEUYlIMXTTLIHuxyztLULszthDcAJ7uaXpyGyqAVUHjPpUyJg%3d%3d">下载</a>）</p>
 <p><img src="/img/ntplink.png" alt=""></p>
 <p>1.5 下载这个文件，但不要直接打开</p>
 <p>2.1 使用例如 7zip 的解压缩软件打开包</p>
@@ -1477,7 +1479,7 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
 <p><img src="/img/nmpdown.png" alt=""></p>
 <p>（如果要用 <strong>CategoryID</strong>，请输入 <code>16db93bf-8748-449a-96ba-e9ed3a5f872d</code>）</p>
 <p>1.4找到 <code>Microsoft.ZuneMusic_11.2110.34.0_neutral_~_8wekyb3d8bbwe.msixbundle</code></p>
-<p>（偷懒用：11.2110.34.0版本安装包：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/729cb045-df0e-46cc-8503-207c15320403?P1=1639289015&P2=404&P3=2&P4=eLQCUAh9TrKHrIm665BhurLdcbaWSTJAZJZgBUJIf2fc7htKcChR1M2OKvr0klnL2NmkUO%2f2pOyd%2bEiuVRXskg%3d%3d">下载</a>）</p>
+<p>（偷懒用：11.2110.34.0版本安装包：<a href="http://tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/729cb045-df0e-46cc-8503-207c15320403?P1=1639289015&amp;P2=404&amp;P3=2&amp;P4=eLQCUAh9TrKHrIm665BhurLdcbaWSTJAZJZgBUJIf2fc7htKcChR1M2OKvr0klnL2NmkUO%2f2pOyd%2bEiuVRXskg%3d%3d">下载</a>）</p>
 <p><img src="/img/nmplink.png" alt=""></p>
 <p>1.5 下载这个文件，但不要直接打开</p>
 <p>2.1 使用例如7zip的解压缩软件打开包</p>
@@ -1555,7 +1557,7 @@ Pi 是这样一款智能体，它毫无疑问是我最喜欢的用于 DevOps、�
 <p>以上操作也可以再 Windows PE 中进行，其实就是改改名嘛，安全模式应该不行，有文件保护机制</p>
 <hr>
 <p><strong>相关链接：</strong></p>
-<p><a href="https://support.microsoft.com/zh-cn/sbs/windows/%E8%A7%A3%E5%86%B3%E8%93%9D%E5%B1%8F%E9%94%99%E8%AF%AF-5c62726c-6489-52da-a372-3f73142c14ad?ui=zh-CN&rs=zh-CN&ad=CN">蓝屏错误疑难解答 (microsoft.com)</a></p>
+<p><a href="https://support.microsoft.com/zh-cn/sbs/windows/%E8%A7%A3%E5%86%B3%E8%93%9D%E5%B1%8F%E9%94%99%E8%AF%AF-5c62726c-6489-52da-a372-3f73142c14ad?ui=zh-CN&amp;rs=zh-CN&amp;ad=CN">蓝屏错误疑难解答 (microsoft.com)</a></p>
 <p><a href="https://jingyan.baidu.com/article/fd8044fa0bf3085030137a79.html">WDF VIOLATION 你的电脑遇到问题，需要重新启动-百度经验 (baidu.com)</a></p>
 ]]></content>
         <published>2021-10-05T13:39:53.000Z</published>
@@ -1629,7 +1631,7 @@ UI 真的，相当好看（对于我的审美）
 这段时间（指 2020 年 4 月）营销号生成器可出了名，但这只是一个网站，在无网环境压根无法体验，使用，我做了一个 Windows 本地版的，甚至可以在 Windows 98 使用哟（易语言特性）🙃
 先上张 GIF 图片
 <img src="/img/1587051451516.gif" alt="">
-在<a href="/downloads/">这里</a>下载
+在<a href="https://damon233.ysepan.com/#/ml/2306057">这里</a>下载（访问密码：114514）
 源码：<a href="https://lanzous.com/ibi4szg">https://lanzous.com/ibi4szg</a></p>
 ]]></content>
         <published>2020-04-16T12:08:50.000Z</published>
